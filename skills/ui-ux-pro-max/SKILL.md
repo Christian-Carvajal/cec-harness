@@ -17,13 +17,13 @@ Use `python3` or `uv run python` (stdlib only, zero extra packages):
 
 ```bash
 # 1. Generate a domain-tailored design system + CSS variables
-python3 ~/.gemini/config/skills/ui-ux-pro-max/scripts/search.py "<product industry style>" --design-system --tokens css -p "<Project Name>"
+python3 <skill-dir>/scripts/search.py "<product industry style>" --design-system --tokens css -p "<Project Name>"
 
 # 2. Tune aesthetics (1-10 dials: variance=layout asymmetry, motion=animation intensity, density=spacing)
-python3 ~/.gemini/config/skills/ui-ux-pro-max/scripts/search.py "<query>" --design-system --variance 7 --motion 6 --density 5 --tokens css
+python3 <skill-dir>/scripts/search.py "<query>" --design-system --variance 7 --motion 6 --density 5 --tokens css
 
 # 3. Targeted domain query (style, color, typography, chart, ux, landing, motion, icons)
-python3 ~/.gemini/config/skills/ui-ux-pro-max/scripts/search.py "<query>" --domain chart
+python3 <skill-dir>/scripts/search.py "<query>" --domain chart
 ```
 
 ## Integration With Project Stack (`FRONTEND_STACK_GUIDE.md`)

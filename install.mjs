@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Cross-platform installer for cec-harness.
- * - Supports --dry-run, --target <dir>, --pack <all|active-only>, --with-scripts, --uninstall <manifest.json>
+ * - Supports --dry-run, --target <dir>, --pack <core|ui|security|browseros-neo|active-only|all>, --with-scripts, --uninstall <manifest.json>
  * - Validates every skill folder against path-traversal escapes
  * - Stores non-destructive timestamped backups OUTSIDE the skills directory
  * - Verifies SHA-256 checksums on every copied file
@@ -123,16 +123,44 @@ function runUninstall(manifestPath, dryRun) {
   return 0;
 }
 
+const NAMED_PACKS = {
+  core: new Set([
+    'task-skill-router', 'ponytail', 'diagnosing-bugs', 'blast-radius', 'code-review',
+    'security-review', 'tdd', 'de-ai-writing', 'icm-architect', 'cook',
+    'codebase-memory', 'local-memory', 'hindsight', 'grilling', 'research',
+    'resolving-merge-conflicts', 'ast-grep', 'codebase-design', 'domain-modeling',
+    'improve-codebase-architecture', 'prototype', 'writing-for-agents',
+  ]),
+  ui: new Set([
+    'task-skill-router', 'frontend-design', 'compact-interface-design', 'impeccable',
+    'frontend-a11y', 'web-design-evidence', 'web-design-guidelines', 'ui-auto-verifier',
+    'hallmark', 'ui-ux-pro-max', 'emil-design-eng', 'mobile-native', 'modern-web-guidance',
+    'motion-graphics', 'cook', 'logo-design', 'apple-design', 'vercel-react-view-transitions',
+    'bang-motion', 'diagram-design', 'neo-responsive-ui-qa',
+  ]),
+  security: new Set([
+    'task-skill-router', 'security-review', 'cloudflare-security-audit',
+    'gold-standard-security-foundation', 'blast-radius', 'code-review',
+    'agent-architecture-audit', 'offline-sync-integrity', 'fast-content-hash-verifier',
+  ]),
+  'browseros-neo': new Set([
+    'task-skill-router', 'web-design-evidence', 'neo-responsive-ui-qa',
+    'neo-site-health-sweep', 'neo-flow-smoke-test', 'neo-brand-token-extract',
+    'neo-reference-batch-capture', 'neo-public-launch-audit',
+  ]),
+};
+const VALID_PACKS = ['core', 'ui', 'security', 'browseros-neo', 'active-only', 'all'];
+
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
-    console.log('Usage: node install.mjs [--dry-run] [--target <skills-dir>] [--pack all|active-only] [--with-scripts] [--uninstall <manifest.json>]');
+    console.log('Usage: node install.mjs [--dry-run] [--target <skills-dir>] [--pack core|ui|security|browseros-neo|active-only|all] [--with-scripts] [--uninstall <manifest.json>]');
     return 0;
   }
   if (opts.uninstall) return runUninstall(opts.uninstall, opts.dryRun);
 
-  if (!['all', 'active-only'].includes(opts.pack)) {
-    console.error(`[ERROR] Unknown pack "${opts.pack}". Use "all" or "active-only".`);
+  if (!VALID_PACKS.includes(opts.pack)) {
+    console.error(`[ERROR] Unknown pack "${opts.pack}". Use one of: ${VALID_PACKS.join(', ')}.`);
     return 1;
   }
   if (!fs.existsSync(SRC_SKILLS_DIR)) {
@@ -147,7 +175,8 @@ function main() {
 
   const selected = allDirs.filter((name) => {
     if (opts.pack === 'all') return true;
-    return !isDmiSkill(path.join(SRC_SKILLS_DIR, name));
+    if (opts.pack === 'active-only') return !isDmiSkill(path.join(SRC_SKILLS_DIR, name));
+    return NAMED_PACKS[opts.pack].has(name);
   });
 
   const activeCount = selected.filter((n) => !isDmiSkill(path.join(SRC_SKILLS_DIR, n))).length;
@@ -199,7 +228,7 @@ function main() {
     const scriptsDst = path.join(path.dirname(targetDir), 'scripts');
     fs.mkdirSync(scriptsDst, { recursive: true });
     for (const f of fs.readdirSync(SRC_SCRIPTS_DIR)) {
-      if (!f.endsWith('.mjs')) continue;
+      if (!f.endsWith('.mjs') || f.endsWith('.test.mjs')) continue;
       fs.copyFileSync(path.join(SRC_SCRIPTS_DIR, f), path.join(scriptsDst, f));
     }
   }

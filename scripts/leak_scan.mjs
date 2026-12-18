@@ -17,7 +17,7 @@ const TEXT_EXTS = new Set([
 
 // Rules checked on every text file (excluding scripts/leak_scan.mjs itself)
 const RULES = [
-  { id: 'win-user-path', re: /[A-Za-z]:[\\/]Users[\\/]/i },
+  { id: 'win-user-path', re: /(?:^|[^A-Za-z])[A-Za-z]:[\\/]Users[\\/](?!(?:data|example|user|username|yourname|me)[\\/])/i },
   { id: 'personal-handle-chris', re: /\bchris\b/i },
   { id: 'personal-surname', re: /\bcarvajal\b/i },
   { id: 'personal-full-name', re: /christian\s+ezekiel|christian-carvajal/i },

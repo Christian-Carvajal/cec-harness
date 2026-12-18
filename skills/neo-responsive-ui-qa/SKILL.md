@@ -17,3 +17,4 @@ Use to verify layout, responsive breakpoints, assets, and interactive controls o
 
 - Verify visible rendering from screenshots rather than relying solely on DOM metrics.
 - Leave user-owned tabs untouched.
+- Stay within BrowserOS Neo's `60s` `run` timeout budget and verify frame completeness (`ready.matched`, `snapshot.partial`, `snapshot.frameErrors`, `delta.partial`, `delta.uncomparedFrames`; see [browseros-workflows.md](../task-skill-router/references/browseros-workflows.md)).

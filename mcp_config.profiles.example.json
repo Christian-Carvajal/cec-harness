@@ -1,10 +1,8 @@
 {
   "servers": {
     "codebase-memory": {
-      "command": "node",
-      "args": [
-        "<PATH_TO_GLOBAL_NODE_MODULES>/codebase-memory-mcp/bin.js"
-      ]
+      "command": "codebase-memory-mcp",
+      "args": []
     },
     "local-memory": {
       "command": "python3",

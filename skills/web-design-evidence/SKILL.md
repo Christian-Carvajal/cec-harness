@@ -5,7 +5,7 @@ description: Gather public web design references, audit live brand tokens, and r
 
 # Web design evidence
 
-Choose the relevant evidence route using BrowserOS Neo (`neo-*` recipes in `~/.gemini/config/skills/`), `ui-auto-verifier` (`verify_ui.js` / `verify_viewport.js`), or your host browser. For a reference brief, inspect supplied URLs or public [Awwwards](https://www.awwwards.com/) collections (use `/neo-reference-batch-capture` when available). Inspect composition, type, density, interaction and motion in context. Record only reusable design principles and source links, then create an original design.
+Choose the relevant evidence route using BrowserOS Neo (`neo-*` recipes in `<skills-root>`), `ui-auto-verifier` (`verify_ui.js` / `verify_viewport.js`), or your host browser. For a reference brief, inspect supplied URLs or public [Awwwards](https://www.awwwards.com/) collections (use `/neo-reference-batch-capture` when available). Inspect composition, type, density, interaction and motion in context. Record only reusable design principles and source links, then create an original design.
 
 For a blank-slate or reference-led visual direction, or when a rendered design feels templated, use [visual-references-and-finish.md](references/visual-references-and-finish.md). Choose a source suited to the brief, then check the finished surface for clarity, evidence and useful detail.
 

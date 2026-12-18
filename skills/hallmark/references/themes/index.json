@@ -42,8 +42,7 @@
    "material": "cool slate stock with a pale printed sheet, blue-black ink, Hanken Grotesk heads over Newsreader prose with mono figures, two rule weights and square corners, one chart magenta",
    "file": "references/themes/almanac.md",
    "photo": "muted",
-   "pictured": "Workbench, Stage hero",
-   "picture": "references/themes/almanac.jpg"
+   "pictured": "Workbench, Stage hero"
   },
   {
    "name": "Arcade",
@@ -86,8 +85,7 @@
    "material": "aubergine CRT ground, lilac-white ink, Bungee capitals split in RGB over Chivo, Silkscreen figures, hard offset shadows, ember and acid signals",
    "file": "references/themes/arcade.md",
    "photo": "tint accent",
-   "pictured": "Marquee Hero, Stage hero",
-   "picture": "references/themes/arcade.jpg"
+   "pictured": "Marquee Hero, Stage hero"
   },
   {
    "name": "Atelier",
@@ -136,8 +134,7 @@
    "material": "limewash paper under a slow luminous air, deep umber ink, Sentient light over Hanken Grotesk, cotton card stock with fibre and pressed type, hairlines, matted prints in warm daylight, one cool slate signal",
    "file": "references/themes/atelier.md",
    "photo": "warm con=-6 vib=-10",
-   "pictured": "Gallery Hang, Diffusion hero",
-   "picture": "references/themes/atelier.jpg"
+   "pictured": "Gallery Hang, Diffusion hero"
   },
   {
    "name": "Bloom",
@@ -186,8 +183,7 @@
    "material": "warm off-white paper with grain and a generated working grid, two quiet terracotta blooms, warm umber ink, Ranade with one roman Gambarino figure, rubber and cased parts lit from above, part tones on rounded clips",
    "file": "references/themes/bloom.md",
    "photo": "warm exp=4",
-   "pictured": "Workbench, Stage hero",
-   "picture": "references/themes/bloom.jpg"
+   "pictured": "Workbench, Stage hero"
   },
   {
    "name": "Blueprint",
@@ -233,8 +229,7 @@
    "material": "prussian-blue sheet, white line ink, Chakra Petch capitals over IBM Plex Sans with mono measurements, square double keylines and dimension strings, photographs printed as cyanotypes, the white line as the only signal",
    "file": "references/themes/blueprint.md",
    "photo": "duotone paper-3 ink con=30 exp=-10",
-   "pictured": "Bento Grid, Poster hero",
-   "picture": "references/themes/blueprint.jpg"
+   "pictured": "Bento Grid, Poster hero"
   },
   {
    "name": "Broadside",
@@ -279,8 +274,7 @@
    "material": "grained buff stock, near-black ink, Six Caps and Bevan wood capitals over Archivo Narrow, ink rules at one point or five, one vermilion",
    "file": "references/themes/broadside.md",
    "photo": "duotone ink paper con=20",
-   "pictured": "Marquee Hero, Settled hero",
-   "picture": "references/themes/broadside.jpg"
+   "pictured": "Marquee Hero, Settled hero"
   },
   {
    "name": "Brutal",
@@ -323,8 +317,7 @@
    "material": "near-white poster stock, near-black ink as 3px rules, boxed cells and solid fills, uppercase Libre Franklin 900 over its 400, zero radius, one acid-yellow fill",
    "file": "references/themes/brutal.md",
    "photo": "duotone ink paper con=24",
-   "pictured": "Marquee Hero, Poster hero",
-   "picture": "references/themes/brutal.jpg"
+   "pictured": "Marquee Hero, Poster hero"
   },
   {
    "name": "Carnival",
@@ -367,8 +360,7 @@
    "material": "tinted paper, deep warm ink, Big Shoulders Display 800 capitals set poster-large over Golos Text, 2px rules, a hard 4px ink shadow, two accents that compete as whole fields",
    "file": "references/themes/carnival.md",
    "photo": "natural vib=20 con=10",
-   "pictured": "Label and Ledger, Stage hero",
-   "picture": "references/themes/carnival.jpg"
+   "pictured": "Label and Ledger, Stage hero"
   },
   {
    "name": "Cobalt",
@@ -412,8 +404,7 @@
    "material": "cool near-white paper, blue-grey ink and hairlines, Familjen Grotesk over IBM Plex Sans, a generated ASCII field on an 8 by 16 cell, keycaps and cut-corner panels, JetBrains Mono on graphite, one electric cobalt signal",
    "file": "references/themes/cobalt.md",
    "photo": "duotone graphite paper",
-   "pictured": "Feature Ledger, Field hero",
-   "picture": "references/themes/cobalt.jpg"
+   "pictured": "Feature Ledger, Field hero"
   },
   {
    "name": "Console",
@@ -459,8 +450,7 @@
    "material": "graphite ground in three lightness steps, pale ink, hairline panels cut from one surface, Host Grotesk 500 for reading, Atkinson Hyperlegible Mono for what was measured, amber for a person and cool blue for an instrument",
    "file": "references/themes/console.md",
    "photo": "duotone paper-3 ink",
-   "pictured": "Audit Trail, Stage hero",
-   "picture": "references/themes/console.jpg"
+   "pictured": "Audit Trail, Stage hero"
   },
   {
    "name": "Coral",
@@ -504,8 +494,7 @@
    "material": "warm grey paper and a felt desk, cotton stationery lit from the left, General Sans throughout with Geist Mono figures, letterpress card controls, coral pressed into the stock for the one settled state",
    "file": "references/themes/coral.md",
    "photo": "muted sepia=8",
-   "pictured": "Conversational FAQ, Desk hero",
-   "picture": "references/themes/coral.jpg"
+   "pictured": "Conversational FAQ, Desk hero"
   },
   {
    "name": "Darkroom",
@@ -555,8 +544,7 @@
    "material": "warm print-black ground, a fine light grain, fibre-white ink, hairline Sofia Sans Extra Condensed capitals over Barlow, zero radius, black-and-white photographs printed deeper than the ground, one amber safelight",
    "file": "references/themes/darkroom.md",
    "photo": "mono high=-20 shad=-12",
-   "pictured": "Photographic, Poster hero",
-   "picture": "references/themes/darkroom.jpg"
+   "pictured": "Photographic, Poster hero"
   },
   {
    "name": "Dose",
@@ -601,8 +589,7 @@
    "material": "warm morning paper with a fibre grain and window light, translucent tinted plastic, green-black ink, Schibsted Grotesk over Instrument Sans with DM Mono pharmacy labels, moulded controls, one pharmacy green",
    "file": "references/themes/dose.md",
    "photo": "natural sat=-15 con=-6",
-   "pictured": "Care Register, Organiser hero",
-   "picture": "references/themes/dose.jpg"
+   "pictured": "Care Register, Organiser hero"
   },
   {
    "name": "Dusk",
@@ -649,8 +636,7 @@
    "material": "a real landscape at the turn of the light behind the hero, slate below it, the product in smoked glass with a lit top edge, Wix Madefor Display at a quiet weight over Wix Madefor Text, bone wells for light surfaces, one periwinkle signal and one apricot",
    "file": "references/themes/dusk.md",
    "photo": "natural con=4 vib=6",
-   "pictured": "Narrative Workflow, Stage hero",
-   "picture": "references/themes/dusk.jpg"
+   "pictured": "Narrative Workflow, Stage hero"
   },
   {
    "name": "Editorial",
@@ -695,8 +681,7 @@
    "material": "warm white uncoated stock, printed black ink with a cool tilt, Bricolage Grotesque condensed at 800 over Source Serif 4, square corners, a heavy ink rule over 1px hairlines, one printer's green",
    "file": "references/themes/editorial.md",
    "photo": "natural sat=-10 con=4",
-   "pictured": "Marquee Hero, Stage hero",
-   "picture": "references/themes/editorial.jpg"
+   "pictured": "Marquee Hero, Stage hero"
   },
   {
    "name": "Formwork",
@@ -739,8 +724,7 @@
    "material": "warm grey concrete paper with a speck grain, near-black ink, Oswald capitals over Archivo, square cast edges and hard shadows, hard black-and-white photographs of poured concrete, one safety orange signal",
    "file": "references/themes/formwork.md",
    "photo": "natural sat=-100 con=35 exp=8",
-   "pictured": "Site Board, Poster hero",
-   "picture": "references/themes/formwork.jpg"
+   "pictured": "Site Board, Poster hero"
   },
   {
    "name": "Furrow",
@@ -786,8 +770,7 @@
    "material": "warm manila paper, near-black ink in rules, a generated survey map in sienna contours and slate water, Red Hat Display 600 over Red Hat Text with Red Hat Mono figures, moulded 6px keys, a waterproof notebook card, one tangerine signal and a grass green for what is in date",
    "file": "references/themes/furrow.md",
    "photo": "natural con=8 sat=-6",
-   "pictured": "Field Record, Map hero",
-   "picture": "references/themes/furrow.jpg"
+   "pictured": "Field Record, Map hero"
   },
   {
    "name": "Garden",
@@ -834,8 +817,7 @@
    "material": "warm oat paper, deep green ink, Vollkorn 600 with old-style figures over Hanken Grotesk, hairlines and soft moss or clay tints, daylight photographs in true colour, one leaf-green signal",
    "file": "references/themes/garden.md",
    "photo": "natural con=6 sat=-6",
-   "pictured": "Field Guide, Stage hero",
-   "picture": "references/themes/garden.jpg"
+   "pictured": "Field Guide, Stage hero"
   },
   {
    "name": "Grid",
@@ -880,8 +862,7 @@
    "material": "white poster stock, blue-black ink, Radio Canada Big 700 in sentence case over Radio Canada, flat fields of ultramarine and one Swiss red mark, no strokes",
    "file": "references/themes/grid.md",
    "photo": "duotone ink paper-2 con=12",
-   "pictured": "Poster Sequence, Poster hero",
-   "picture": "references/themes/grid.jpg"
+   "pictured": "Poster Sequence, Poster hero"
   },
   {
    "name": "Halftone",
@@ -926,8 +907,7 @@
    "material": "butter-cream stock, brown-black ink, Ultra over Chivo, three-pixel ink rules and square wells, one vermilion printed solid and through a dot screen, photographs in full colour",
    "file": "references/themes/halftone.md",
    "photo": "natural vib=25 sat=10 con=6",
-   "pictured": "Back of the Can, Settled hero",
-   "picture": "references/themes/halftone.jpg"
+   "pictured": "Back of the Can, Settled hero"
   },
   {
    "name": "Hedgerow",
@@ -972,8 +952,7 @@
    "material": "deep leaf-green paper, cream ink, Prata heads over Manrope, low-key photographs in true colour, square flat surfaces with pill controls, one chartreuse signal with a moss strength for cream",
    "file": "references/themes/hedgerow.md",
    "photo": "natural sat=-10 con=8 exp=-8",
-   "pictured": "Field Guide, Poster hero",
-   "picture": "references/themes/hedgerow.jpg"
+   "pictured": "Field Guide, Poster hero"
   },
   {
    "name": "Hum",
@@ -1018,8 +997,7 @@
    "material": "grained cream paper pulled toward pear-yellow, torn paper edges with a pale fibre core, card-stock controls that press down, blue-black ink, Chillax throughout, three accents that never blend and a mint for growth",
    "file": "references/themes/hum.md",
    "photo": "natural vib=12 exp=4",
-   "pictured": "Workbench, Settled hero",
-   "picture": "references/themes/hum.jpg"
+   "pictured": "Workbench, Settled hero"
   },
   {
    "name": "Ink",
@@ -1062,8 +1040,7 @@
    "material": "white paper, a black with no hue, Epilogue 700 over Epilogue 400, hairline rules and state pills, one teal that means in",
    "file": "references/themes/ink.md",
    "photo": "muted",
-   "pictured": "Catalogue, Settled hero",
-   "picture": "references/themes/ink.jpg"
+   "pictured": "Catalogue, Settled hero"
   },
   {
    "name": "Kiln",
@@ -1106,8 +1083,7 @@
    "material": "near-black ground, cream ink, Boska over Geist, smoked wells, photographs lit by the work, a heat ramp that marks temperature, one ember signal",
    "file": "references/themes/kiln.md",
    "photo": "warm sepia=50 sat=-12 con=8 exp=-6",
-   "pictured": "Workbench, Stage hero",
-   "picture": "references/themes/kiln.jpg"
+   "pictured": "Workbench, Stage hero"
   },
   {
    "name": "Loom",
@@ -1151,8 +1127,7 @@
    "material": "ecru paper with sand steps, warm near-black ink, Libre Caslon Display heads and prices over Hanken Grotesk, thin rules and one ink rule, cloth photographed close in window light, one deep indigo",
    "file": "references/themes/loom.md",
    "photo": "natural sat=-12 con=-4",
-   "pictured": "Narrative Workflow, Poster hero",
-   "picture": "references/themes/loom.jpg"
+   "pictured": "Narrative Workflow, Poster hero"
   },
   {
    "name": "Lumen",
@@ -1196,8 +1171,7 @@
    "material": "violet-black ground, near-white ink, lowercase Instrument Serif heads a step large over Geist and Geist Mono, hairline wells, a faint blueprint grid, one molten brass signal and one rose verb",
    "file": "references/themes/lumen.md",
    "photo": "duotone paper ink-2",
-   "pictured": "Map / Diagram, Settled hero",
-   "picture": "references/themes/lumen.jpg"
+   "pictured": "Map / Diagram, Settled hero"
   },
   {
    "name": "Manifesto",
@@ -1242,8 +1216,7 @@
    "material": "warm near-black ground, warm off-white ink, Anton capitals at poster size leaded tight over a quiet Public Sans body, hairlines, a heavy ink bar and square edges, one fighting red",
    "file": "references/themes/manifesto.md",
    "photo": "duotone paper ink con=24",
-   "pictured": "Manifesto, Ledge hero",
-   "picture": "references/themes/manifesto.jpg"
+   "pictured": "Manifesto, Ledge hero"
   },
   {
    "name": "Midnight",
@@ -1290,8 +1263,7 @@
    "material": "midnight-blue ground to every edge, cool white ink, Mona Sans expanded at 300 over its normal width, square-cut surfaces in lightness steps, photographs as moonlight, one azure signal",
    "file": "references/themes/midnight.md",
    "photo": "duotone paper ink-2",
-   "pictured": "Narrative Workflow, Settled hero",
-   "picture": "references/themes/midnight.jpg"
+   "pictured": "Narrative Workflow, Settled hero"
   },
   {
    "name": "Newsprint",
@@ -1334,8 +1306,7 @@
    "material": "pale newsprint stock, warm black ink, Zilla Slab heads over a Spectral body with Libre Franklin agate for listed figures, justified columns under hairline column rules, a double rule, one dried-brick signal",
    "file": "references/themes/newsprint.md",
    "photo": "mono",
-   "pictured": "Broadsheet Front, Stage hero",
-   "picture": "references/themes/newsprint.jpg"
+   "pictured": "Broadsheet Front, Stage hero"
   },
   {
    "name": "Overprint",
@@ -1380,8 +1351,7 @@
    "material": "grey newsprint stock, near-black ink, wide heavy Anybody capitals over Archivo, flat square fills, a teal pass and an orange pass that print moss where they cross, photographs pulled through one pass",
    "file": "references/themes/overprint.md",
    "photo": "mono con=30",
-   "pictured": "Marquee Hero, Poster hero",
-   "picture": "references/themes/overprint.jpg"
+   "pictured": "Marquee Hero, Poster hero"
   },
   {
    "name": "Paste-up",
@@ -1427,8 +1397,7 @@
    "material": "kraft board, a fibre wash, near-black toner, League Gothic capitals over a Newsreader galley, white copy paper on paper lifts, hard ink offsets, one sheet of fluorescent yellow",
    "file": "references/themes/pasteup.md",
    "photo": "mono con=45",
-   "pictured": "Bento Grid, Stage hero",
-   "picture": "references/themes/pasteup.jpg"
+   "pictured": "Bento Grid, Stage hero"
   },
   {
    "name": "Piste",
@@ -1471,8 +1440,7 @@
    "material": "snow-white paper, cold near-black ink, Barlow Condensed 800 caps over Barlow, square edges on 2px ink rules, one cobalt for signal and field",
    "file": "references/themes/piste.md",
    "photo": "natural con=10 vib=15",
-   "pictured": "Morning Report, Poster hero",
-   "picture": "references/themes/piste.jpg"
+   "pictured": "Morning Report, Poster hero"
   },
   {
    "name": "Refract",
@@ -1521,8 +1489,7 @@
    "material": "sunlit white plaster with real light falling across it, water caustics or prism dispersion rendered live, deep pool-blue ink, Funnel Display at a light weight over Funnel Sans, clear surfaces that cast tinted shadows, one water signal",
    "file": "references/themes/refract.md",
    "photo": "natural con=3 exp=4",
-   "pictured": "Timetable-led, Stage hero",
-   "picture": "references/themes/refract.jpg"
+   "pictured": "Timetable-led, Stage hero"
   },
   {
    "name": "Ribbon",
@@ -1566,8 +1533,7 @@
    "material": "warm off-white or blue-black night, Instrument Sans at a quiet weight over Figtree, machined parts lit from above, the hour drawn as light on a generated canvas, one signal",
    "file": "references/themes/ribbon.md",
    "photo": "muted sepia=14",
-   "pictured": "Night Notes, Stage hero, in the two-in-the-morning colourway",
-   "picture": "references/themes/ribbon.jpg"
+   "pictured": "Night Notes, Stage hero, in the two-in-the-morning colourway"
   },
   {
    "name": "Rim",
@@ -1610,8 +1576,7 @@
    "material": "warm black paper, warm off-white ink, Switzer 500 with Geist Mono for every measurement, square hairline surfaces, the earth photographed straight down, an orange signal and a sky-blue second",
    "file": "references/themes/rim.md",
    "photo": "natural sat=-20 con=10",
-   "pictured": "Map / Diagram, Ledge hero",
-   "picture": "references/themes/rim.jpg"
+   "pictured": "Map / Diagram, Ledge hero"
   },
   {
    "name": "Riso",
@@ -1651,8 +1616,7 @@
    "material": "bright uncoated stock and no black, a medium blue drum for every word, a fluorescent pink drum for the fills, purple where they cross, Cabinet Grotesk 800 over Literata, grain, one word a hair out of register",
    "file": "references/themes/riso.md",
    "photo": "duotone ink paper-2 con=14",
-   "pictured": "Job Sheet, Stage hero",
-   "picture": "references/themes/riso.jpg"
+   "pictured": "Job Sheet, Stage hero"
   },
   {
    "name": "Solstice",
@@ -1697,8 +1661,7 @@
    "material": "cream paper, warm brown ink, Yeseva One over Archivo and Archivo Narrow, gold hairlines and hard paper shadows, photographs in low warm light, one vermilion signal",
    "file": "references/themes/solstice.md",
    "photo": "warm high=-12",
-   "pictured": "Midsummer, Stage hero",
-   "picture": "references/themes/solstice.jpg"
+   "pictured": "Midsummer, Stage hero"
   },
   {
    "name": "Specimen",
@@ -1739,8 +1702,7 @@
    "material": "warm oat paper, warm near-black ink, razor-hairline Bodoni Moda over Geist, square 1px rules, one ink-blue signal that also draws the metric guides",
    "file": "references/themes/specimen.md",
    "photo": "duotone ink paper con=8",
-   "pictured": "Specimen Book, Poster hero",
-   "picture": "references/themes/specimen.jpg"
+   "pictured": "Specimen Book, Poster hero"
   },
   {
    "name": "Spore",
@@ -1784,8 +1746,7 @@
    "material": "coffee-ground black with a warm grain, parchment ink, Young Serif over Instrument Sans, soft pills and grained wells, photographs lit by lamps and candles, one oyster pink",
    "file": "references/themes/spore.md",
    "photo": "warm con=6 exp=-4",
-   "pictured": "Photographic, Stage hero",
-   "picture": "references/themes/spore.jpg"
+   "pictured": "Photographic, Stage hero"
   },
   {
    "name": "Sport",
@@ -1828,8 +1789,7 @@
    "material": "cool concrete paper, blue-black ink, uppercase Saira Condensed over Albert Sans, condensed figures and mono times, two-weight rules, one volt fill",
    "file": "references/themes/sport.md",
    "photo": "duotone ink paper con=20",
-   "pictured": "Stat-Led, Poster hero",
-   "picture": "references/themes/sport.jpg"
+   "pictured": "Stat-Led, Poster hero"
   },
   {
    "name": "Squeeze",
@@ -1872,8 +1832,7 @@
    "material": "forest-green paper with real chroma, warm white ink, Gabarito 800 heads and figures over Manrope, soft rounded tiles a step lighter or deeper, fruit photographed bright and close, juicy peach controls",
    "file": "references/themes/squeeze.md",
    "photo": "natural vib=12 con=4",
-   "pictured": "Bento Grid, Stage hero",
-   "picture": "references/themes/squeeze.jpg"
+   "pictured": "Bento Grid, Stage hero"
   },
   {
    "name": "Sticker",
@@ -1917,8 +1876,7 @@
    "material": "warm off-white paper, warm black ink, Bowlby One SC over Sofia Sans, white die-cut borders on hard offset shadows, hot pink, lime and ink fills set with type",
    "file": "references/themes/sticker.md",
    "photo": "natural vib=15 con=5",
-   "pictured": "Bento Grid, Stage hero",
-   "picture": "references/themes/sticker.jpg"
+   "pictured": "Bento Grid, Stage hero"
   },
   {
    "name": "Studio",
@@ -1958,8 +1916,7 @@
    "material": "cool studio-white proof paper with an ink dot grid and grain, blue-black ink, Hedvig Letters Serif heads over Geist, crop marks on every printed piece, orange construction guides, the work photographed in true colour, one cadmium-orange signal",
    "file": "references/themes/studio.md",
    "photo": "natural",
-   "pictured": "Portfolio Index, Ledge hero",
-   "picture": "references/themes/studio.jpg"
+   "pictured": "Portfolio Index, Ledge hero"
   },
   {
    "name": "Terminal",
@@ -2002,8 +1959,7 @@
    "material": "a near-black ground with a green cast in three lightness steps, pale phosphor ink and one bright phosphor signal with a dim wash of itself, every glyph Martian Mono with heads wide and text narrow, and pictures printed in the page's own glyphs: a photograph rendered as a grid of characters taken from the product's own text, dim cells small, bright cells full, stirred by the cursor",
    "file": "references/themes/terminal.md",
    "photo": "duotone paper accent con=20",
-   "pictured": "Session, Split hero",
-   "picture": "references/themes/terminal.jpg"
+   "pictured": "Session, Split hero"
   },
   {
    "name": "Terrazzo",
@@ -2048,8 +2004,7 @@
    "material": "off-white paper, white card surfaces ruled in ink over a hard offset, wide Syne heads over Onest, JetBrains Mono for codes and millimetres, surfaces photographed flat-on in true colour, rust the one signal",
    "file": "references/themes/terrazzo.md",
    "photo": "natural con=4",
-   "pictured": "Sample Drawer, Ledge hero",
-   "picture": "references/themes/terrazzo.jpg"
+   "pictured": "Sample Drawer, Ledge hero"
   },
   {
    "name": "Ultraviolet",
@@ -2092,8 +2047,7 @@
    "material": "lavender paper or a violet-black night, Outfit set lowercase over Onest, hairline pills, one saturated violet in two strengths, photographs pulled into the violet",
    "file": "references/themes/ultraviolet.md",
    "photo": "tint accent con=10",
-   "pictured": "Workbench, Stage hero, in the night colourway",
-   "picture": "references/themes/ultraviolet.jpg"
+   "pictured": "Workbench, Stage hero, in the night colourway"
   },
   {
    "name": "Vantage",
@@ -2140,8 +2094,7 @@
    "material": "blue-black ground, a live point cloud of the real thing as the hero's light, a sweep that lights it, pale steel ink, Geologica with sharpened corners at a light weight, hairline frames with corner ticks, one lime signal for what was found",
    "file": "references/themes/vantage.md",
    "photo": "muted con=6 sat=-20",
-   "pictured": "Feature Ledger, Stage hero",
-   "picture": "references/themes/vantage.jpg"
+   "pictured": "Feature Ledger, Stage hero"
   },
   {
    "name": "Vellum",
@@ -2186,8 +2139,7 @@
    "material": "parchment paper, a long tan fibre wash on bands, umber ink, Grenze Gotisch heads over Hanken Grotesk with Grenze roman for statements, hairline and double rules, one ultramarine pigment",
    "file": "references/themes/vellum.md",
    "photo": "warm con=6",
-   "pictured": "Trade Ledger, Poster hero",
-   "picture": "references/themes/vellum.jpg"
+   "pictured": "Trade Ledger, Poster hero"
   },
   {
    "name": "Wayfind",
@@ -2237,8 +2189,7 @@
    "material": "cool grey paper, blue-black ink, Chivo Mono throughout, square 2px ink borders, ink plates, cobalt for what is live, amber for figures on ink",
    "file": "references/themes/wayfind.md",
    "photo": "natural sat=-12 con=10",
-   "pictured": "Station Sequence, Stage hero",
-   "picture": "references/themes/wayfind.jpg"
+   "pictured": "Station Sequence, Stage hero"
   },
   {
    "name": "Werkstatt",
@@ -2281,8 +2232,7 @@
    "material": "warm putty ground with a lighter well, near-black ink, Jost 700 capitals and numerals over Karla, square 2px and 3px ink rules that box cells, flat ultramarine, vermilion and yellow primaries",
    "file": "references/themes/werkstatt.md",
    "photo": "mono",
-   "pictured": "Catalogue, Settled hero",
-   "picture": "references/themes/werkstatt.jpg"
+   "pictured": "Catalogue, Settled hero"
   }
  ]
 }

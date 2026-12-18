@@ -1,6 +1,6 @@
 # BrowserOS Neo Workflows
 
-All 6 installed `neo-*` QA and design-evidence recipes live in `~/.gemini/config/skills/`: `neo-responsive-ui-qa` is **active** for 1-hop UI verification, while the other 5 use `disable-model-invocation: true` (0 Turn-0 tokens). Each runs inside **one bounded BrowserOS Neo `run` call** (default/max `60s` timeout budget) with `Promise.all` parallelism and `try/finally` tab cleanup.
+All 6 installed `neo-*` QA and design-evidence recipes live in `<skills-root>`: `neo-responsive-ui-qa` is **active** for 1-hop UI verification, while the other 5 use `disable-model-invocation: true` (0 Turn-0 tokens). Each runs inside **one bounded BrowserOS Neo `run` call** (default/max `60s` timeout budget) with `Promise.all` parallelism and `try/finally` tab cleanup.
 
 | Skill | Use When |
 | :--- | :--- |

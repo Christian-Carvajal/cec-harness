@@ -6,10 +6,10 @@ Original harness documentation, templates, scripts (`scripts/workflow_lint.mjs`,
 
 | Skill(s) | Upstream Repository / Author | License | Notice File(s) |
 | :--- | :--- | :--- | :--- |
-| `task-skill-router` (refs + `extract_pdf.py`), `compact-interface-design`, `web-design-evidence`, `windows-launchers`, `offline-sync-integrity`, `neo-*` (6 BrowserOS Neo QA/audit recipes) | [NotKaede-11/skillspindle](https://github.com/NotKaede-11/skillspindle) (adapted for `cec-harness`) | MIT | Frontmatter / `LICENSE` |
+| `task-skill-router` (refs including `november-2026-sources.md` + `extract_pdf.py`), `compact-interface-design`, `web-design-evidence`, `motion-graphics`, `windows-launchers`, `offline-sync-integrity`, `neo-*` (6 BrowserOS Neo QA/audit recipes) | [NotKaede-11/skillspindle](https://github.com/NotKaede-11/skillspindle) (adapted for `cec-harness`) | MIT | Frontmatter / `LICENSE` |
 | `frontend-design` | Anthropic | Apache-2.0 | `skills/frontend-design/LICENSE.txt` |
-| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | `skills/impeccable/LICENSE` |
-| `modern-web-guidance` | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Apache-2.0 | `skills/modern-web-guidance/LICENSE` |
+| `impeccable` (`v4.13.16`) | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | `skills/impeccable/LICENSE` |
+| `modern-web-guidance` (`v1.0.5`) | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) (adapted via `skillspindle`) | Apache-2.0 | `skills/modern-web-guidance/LICENSE` |
 | `emil-design-eng`, `mobile-native`, `apple-design` | [emilkowalski/skills](https://github.com/emilkowalski/skills) (Emil Kowalski) | MIT | `LICENSE` in each folder |
 | `cloudflare-security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (Cloudflare, Inc.) | MIT | `skills/cloudflare-security-audit/LICENSE` |
 | `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) (Safi Shamsi and contributors) | Apache-2.0 (+ prior MIT) | `skills/graphify/LICENSE`, `NOTICE`, `LICENSE-MIT` |
@@ -18,7 +18,7 @@ Original harness documentation, templates, scripts (`scripts/workflow_lint.mjs`,
 | `ast-grep` | [ast-grep/agent-skill](https://github.com/ast-grep/agent-skill) / [ast-grep/ast-grep](https://github.com/ast-grep/ast-grep) (Herrington Darkholme) | MIT | `skills/ast-grep/LICENSE` |
 | `api-anything` | [goodnight000/api-anything](https://github.com/goodnight000/api-anything) (Tianjun Zheng) | MIT | `skills/api-anything/LICENSE` |
 | `hallmark` | Together AI / Hallmark contributors | MIT | `skills/hallmark/LICENSE` |
-| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | Frontmatter (`MIT`) |
+| `ui-ux-pro-max` (`v2.15.0`) | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | `skills/ui-ux-pro-max/LICENSE` |
 | `web-design-guidelines`, `vercel-react-view-transitions` | Vercel Labs | MIT | `skills/web-design-guidelines/LICENSE` / Frontmatter |
 | `cook` | [Leonxlnx/cook](https://github.com/Leonxlnx/cook) | MIT | `skills/cook/LICENSE` |
 | `logo-design` | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | MIT | `skills/logo-design/LICENSE` |
@@ -26,7 +26,7 @@ Original harness documentation, templates, scripts (`scripts/workflow_lint.mjs`,
 | `icm-architect` | [RinDig/icm-architect](https://github.com/RinDig/icm-architect) (Jake Van Clief) | MIT | `skills/icm-architect/LICENSE` |
 | `blast-radius` | Tim Harris / Click AI & Lauren Tan (`pstack`) | MIT | `skills/blast-radius/LICENSE` |
 | `security-review`, `agent-architecture-audit`, `frontend-a11y` | Affaan Mustafa ([affaan-m/ECC](https://github.com/affaan-m/ECC)) & Huang richao (`agchk`) | MIT | `LICENSE` / `ORIGIN_LICENSE` |
-| `diagram-design` | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | `skills/diagram-design/LICENSE` |
+| `diagram-design` (`v2.6.262`) | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | `skills/diagram-design/LICENSE` |
 | `bang-motion` | [bangtutorial/bang-motion](https://github.com/bangtutorial/bang-motion) (Bang Tutorial) | MIT | `skills/bang-motion/LICENSE` |
 | `ponytail`, `ponytail-audit`, `ponytail-review`, `ponytail-debt` | Ponytail skill contributors | MIT | `LICENSE` in each folder |
 | `caveman` | Caveman skill contributors | MIT | `skills/caveman/LICENSE` |

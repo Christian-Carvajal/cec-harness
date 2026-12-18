@@ -34,6 +34,9 @@ const INVENTORY_JSON = path.join(SKILLS_DIR, 'inventory.json');
 const MAX_AGENTS_BYTES = 4000;
 const MAX_ACTIVE_SKILLS = 23;
 const MAX_ACTIVE_DESC_CHARS = 180;
+const MAX_ACTIVE_BODY_BYTES_WARN = 10240;
+const MAX_ACTIVE_BODY_BYTES_FAIL = 14336;
+const MAX_DMI_BODY_BYTES_WARN = 18432;
 const EXTERNALLY_MANAGED_SKILLS = new Set(['browseros-neo']);
 
 function extractFrontmatter(content) {
@@ -164,6 +167,10 @@ function checkLocalLinksAndScripts(skillDir, isDmi, errors, warnings) {
       const inSkill = path.resolve(skillDir, ref);
       const inGlobalSkills = path.resolve(SKILLS_DIR, ref);
       if (!fs.existsSync(inSkill) && !fs.existsSync(inGlobalSkills)) {
+        if (isDmi && isRef && /^scripts\/(?:verify-|test-verify-|build-|lint-)/.test(ref)) {
+          // Upstream repo-checkout maintainer/CI scripts referenced in vendored docs (not shipped in distributed skills)
+          continue;
+        }
         if (isDmi && isRef) missingVendorScripts.add(ref);
         else errors.push(`Missing inline script reference "${ref}" in ${path.relative(ROOT_DIR, mdPath)}`);
       }
@@ -235,7 +242,38 @@ for (const s of skills) {
       errors.push(`${s.dir}: active description is ${s.descLen} chars (> ${MAX_ACTIVE_DESC_CHARS} char cap).`);
     }
   }
+  if (!s.dmi) {
+    if (s.bytes > MAX_ACTIVE_BODY_BYTES_FAIL) {
+      errors.push(`${s.dir}: active SKILL.md body is ${s.bytes} bytes (> ${MAX_ACTIVE_BODY_BYTES_FAIL} byte fail cap). Split into references/ or demote to DMI.`);
+    } else if (s.bytes > MAX_ACTIVE_BODY_BYTES_WARN) {
+      warnings.push(`${s.dir}: active SKILL.md body is ${s.bytes} bytes (> ${MAX_ACTIVE_BODY_BYTES_WARN} byte warn threshold).`);
+    }
+  } else if (s.bytes > MAX_DMI_BODY_BYTES_WARN) {
+    warnings.push(`${s.dir}: DMI SKILL.md body is ${s.bytes} bytes (> ${MAX_DMI_BODY_BYTES_WARN} byte warn threshold).`);
+  }
   checkLocalLinksAndScripts(path.join(SKILLS_DIR, s.dir), s.dmi, errors, warnings);
+}
+
+// 3b. README.md relative link-drift verification (repo mode)
+if (IS_REPO_MODE) {
+  const readmePath = path.join(ROOT_DIR, 'README.md');
+  if (fs.existsSync(readmePath)) {
+    const readmeRaw = fs.readFileSync(readmePath, 'utf8');
+    const stripped = readmeRaw.replace(/```[\s\S]*?```/g, '');
+    const linkRe = /\[[^\]\n]*\]\(([^)\n]+)\)/g;
+    let m;
+    while ((m = linkRe.exec(stripped)) !== null) {
+      const target = m[1].trim().replace(/^<|>$/g, '');
+      if (!target || target.startsWith('#') || /^[a-z]+:/i.test(target) || target.startsWith('/')) continue;
+      const cleanTarget = decodeURIComponent(target.split('#')[0].split('?')[0]);
+      if (!cleanTarget) continue;
+      const resolved = path.resolve(ROOT_DIR, cleanTarget);
+      const rel = path.relative(ROOT_DIR, resolved);
+      if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.existsSync(resolved)) {
+        errors.push(`Broken README.md relative link "${target}"`);
+      }
+    }
+  }
 }
 
 if (opts.sync) {

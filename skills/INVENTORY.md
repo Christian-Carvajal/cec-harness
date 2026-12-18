@@ -1,7 +1,7 @@
 # Skills Inventory
 
 > **Synced on**: 2026-12-18
-> **Total Skills**: 70 (22 active auto-discoverable, 48 `/slash` DMI)
+> **Total Skills**: 71 (19 active auto-discoverable, 52 `/slash` DMI)
 
 | Skill Name | Policy | Desc Chars | Description |
 | :--- | :--- | ---: | :--- |
@@ -20,10 +20,10 @@
 | `cook` | `automatic_when_relevant` | 170 | Bounded build-verify-revise loop for multi-round full builds, features, or reference-led visual/3D/game work with c... |
 | `de-ai-writing` | `automatic_when_relevant` | 158 | Anti-AI slop and humanization standard for essays, papers, docs, reflections, and git commits: zero AI cliches, zer... |
 | `diagnosing-bugs` | `automatic_when_relevant` | 156 | Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or report... |
-| `diagram-design` | `explicit_only_dmi` | 644 | Create branded architecture, IT current-state, flowchart, sequence, state machine, ER/data model, timeline, swimlan... |
+| `diagram-design` | `explicit_only_dmi` | 1002 | Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data mode... |
 | `domain-modeling` | `explicit_only_dmi` | 150 | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.... |
 | `ecc-jit-manager` | `explicit_only_dmi` | 226 | Autonomous Just-In-Time (JIT) skill and agent acquisition engine from ECC Universal (affaan-m/ECC). Discovers, sele... |
-| `emil-design-eng` | `automatic_when_relevant` | 155 | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisibl... |
+| `emil-design-eng` | `explicit_only_dmi` | 143 | UI craft, motion decision framework, spring physics, and optical polish details for post-build refinement. Load on ... |
 | `fast-content-hash-verifier` | `explicit_only_dmi` | 263 | Ultra-fast content and word-level integrity verification using xxHash XXH3, BLAKE3, and SHA-256. Extracts text from... |
 | `frontend-a11y` | `automatic_when_relevant` | 158 | WCAG 2.2 AA accessibility engineering: semantic HTML, ARIA, contrast (4.5:1/3:1), 44x44px touch targets, keyboard, ... |
 | `frontend-design` | `automatic_when_relevant` | 176 | Initial visual direction, palette, typography, wireframe, and blank-slate UI builds grounded in subject matter. Ski... |
@@ -42,8 +42,9 @@
 | `local-llm-fine-tuning-lora` | `explicit_only_dmi` | 401 | Procedures, dataset curation recipes, and conversion pipelines for fine-tuning local LLMs (Qwen, Llama, Mistral) us... |
 | `local-memory` | `automatic_when_relevant` | 143 | Durable local SQLite memory via remember, recall, update, forget, and stats using explicit banks (preferences, proj... |
 | `logo-design` | `explicit_only_dmi` | 174 | Design or critique original logos, wordmarks, monograms, app icons, and SVG brand marks with small-size checks. Ski... |
-| `mobile-native` | `automatic_when_relevant` | 133 | Make web apps feel native on phones: fix sticky hover, tap delay, 100dvh, safe areas, input zoom, overscroll, and t... |
-| `modern-web-guidance` | `automatic_when_relevant` | 174 | Search official Chrome HTML, CSS, client-side JS, and Baseline browser-support guides for new UI APIs and patterns.... |
+| `mobile-native` | `explicit_only_dmi` | 133 | Make web apps feel native on phones: fix sticky hover, tap delay, 100dvh, safe areas, input zoom, overscroll, and t... |
+| `modern-web-guidance` | `explicit_only_dmi` | 165 | Search official Google Chrome web platform guides (HTML, CSS, client JS, dialogs/popovers, forms, a11y, CWV, Baseli... |
+| `motion-graphics` | `explicit_only_dmi` | 179 | Design and verify original motion graphics, interactive 3D, game effects, scroll choreography, and code-rendered la... |
 | `neo-brand-token-extract` | `explicit_only_dmi` | 170 | Extract rendered brand design tokens from an authorized live URL in one BrowserOS Neo run call including fonts, typ... |
 | `neo-flow-smoke-test` | `explicit_only_dmi` | 164 | Run a multi-step interactive form or UI flow smoke test in one BrowserOS Neo run call using interactive snapshot re... |
 | `neo-public-launch-audit` | `explicit_only_dmi` | 162 | Audit public website launch SEO and discoverability in parallel via BrowserOS Neo, checking robots.txt, sitemap, ti... |

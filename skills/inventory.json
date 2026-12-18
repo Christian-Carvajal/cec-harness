@@ -123,8 +123,8 @@
     "name": "diagram-design",
     "directory": "diagram-design",
     "invocation_policy": "explicit_only_dmi",
-    "description_chars": 644,
-    "description": "Create branded architecture, IT current-state, flowchart, sequence, state machine, ER/data model, timeline, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, Venn, pyramid/funnel, treemap, heatmap, bar, waterfall, line, Gantt and scatter charts, high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, deployment, dependency graph, UML class, story map, or database schema diagrams as HTML/SVG/PNG, with .drawio and .excalidraw import support, plus lifecycle phase maps and onboarding guidance.",
+    "description_chars": 1002,
+    "description": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with interactive maps, .drawio/Mermaid/.excalidraw/PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding.",
     "has_license": true
   },
   {
@@ -146,9 +146,9 @@
   {
     "name": "emil-design-eng",
     "directory": "emil-design-eng",
-    "invocation_policy": "automatic_when_relevant",
-    "description_chars": 155,
-    "description": "This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.",
+    "invocation_policy": "explicit_only_dmi",
+    "description_chars": 143,
+    "description": "UI craft, motion decision framework, spring physics, and optical polish details for post-build refinement. Load on demand during polish passes.",
     "has_license": true
   },
   {
@@ -298,7 +298,7 @@
   {
     "name": "mobile-native",
     "directory": "mobile-native",
-    "invocation_policy": "automatic_when_relevant",
+    "invocation_policy": "explicit_only_dmi",
     "description_chars": 133,
     "description": "Make web apps feel native on phones: fix sticky hover, tap delay, 100dvh, safe areas, input zoom, overscroll, and touch interactions.",
     "has_license": true
@@ -306,9 +306,17 @@
   {
     "name": "modern-web-guidance",
     "directory": "modern-web-guidance",
-    "invocation_policy": "automatic_when_relevant",
-    "description_chars": 174,
-    "description": "Search official Chrome HTML, CSS, client-side JS, and Baseline browser-support guides for new UI APIs and patterns. Skip for backend, infra, or trivial Tier 1 copy/CSS edits.",
+    "invocation_policy": "explicit_only_dmi",
+    "description_chars": 165,
+    "description": "Search official Google Chrome web platform guides (HTML, CSS, client JS, dialogs/popovers, forms, a11y, CWV, Baseline) before custom workarounds. Skip backend/infra.",
+    "has_license": true
+  },
+  {
+    "name": "motion-graphics",
+    "directory": "motion-graphics",
+    "invocation_policy": "explicit_only_dmi",
+    "description_chars": 179,
+    "description": "Design and verify original motion graphics, interactive 3D, game effects, scroll choreography, and code-rendered launch films using the smallest stack that fits the output format.",
     "has_license": true
   },
   {

@@ -5,7 +5,7 @@ description: Select and sequence installed skills by phase (1 lead + 1-2 special
 
 # Task Skill Router
 
-Match user requests cleanly against the active Antigravity skill catalog (`~/.gemini/config/skills/`). Keep overhead low: skip router lookups on trivial Tier 1 single-skill tasks.
+Match user requests cleanly against the active skill catalog (`<skills-root>`). Keep overhead low: skip router lookups on trivial Tier 1 single-skill tasks.
 
 ## 1. Phase-Based Routing Protocol
 1. **Honor explicit requests first:** If the user names a `/skill-name` or workflow, load it directly and stay inside their requested scope.
@@ -23,9 +23,10 @@ Match user requests cleanly against the active Antigravity skill catalog (`~/.ge
 - **BrowserOS Neo reconnect & tab etiquette:** [references/browser-readiness.md](references/browser-readiness.md)
 - **Public website launch & SEO/discoverability:** [references/public-discoverability.md](references/public-discoverability.md)
 - **Routing / skill maintenance (`KEEP_BASE` evaluation):** [references/routing-feedback.md](references/routing-feedback.md)
+- **Design, motion & browser package source guide:** [references/november-2026-sources.md](references/november-2026-sources.md)
 
 ## 3. Fast Execution & PDF Reading
 - **Parallelize independent reads/searches/tabs:** Batch read-only checks and use `Promise.all` inside one BrowserOS Neo `run` call.
 - **Fast static gate -> native runner:** Run syntax/type checks first (`node --check`, `tsc --noEmit`, `py_compile`, `cargo check`, PowerShell parser), then run the project's native test suite (`vitest`/`jest`/`pytest`/`node --test`). Never write throwaway Python scripts for non-Python file/search work.
-- **Long or scanned PDFs (15+ pages):** Run `python3 -B ~/.gemini/config/skills/task-skill-router/scripts/extract_pdf.py <file.pdf> --info` (or `uv run python ...`; then `--search` or `--pages 1-10 --ocr auto --max-chars 40000`). Use native `read_file` for short or visual PDFs (`<= 15` pages).
+- **Long or scanned PDFs (15+ pages):** Run `python3 -B <skill-dir>/scripts/extract_pdf.py <file.pdf> --info` (or `uv run python ...`; then `--search` or `--pages 1-10 --ocr auto --max-chars 40000`). Use native `read_file` for short or visual PDFs (`<= 15` pages).
 - **Deliverable shape lock:** Skills govern process; never rename requested headers/fields, add unrequested commentary columns, or leave placeholders instead of computed values.

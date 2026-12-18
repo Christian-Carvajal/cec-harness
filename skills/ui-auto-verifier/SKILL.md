@@ -21,13 +21,13 @@ The automated verification engine:
 
 Run the verifier before declaring any UI task complete:
 ```bash
-node ~/.gemini/config/skills/ui-auto-verifier/scripts/verify_ui.js [project_path]
+node <skill-dir>/scripts/verify_ui.js [project_path]
 ```
 
 ### Automated Headless Browser Mobile & Desktop Viewport Audit
 Run the real-viewport visual engine (powered by `puppeteer-core` hooked to system Edge/Chrome):
 ```bash
-node ~/.gemini/config/skills/ui-auto-verifier/scripts/verify_viewport.js [url_or_index_path]
+node <skill-dir>/scripts/verify_viewport.js [url_or_index_path]
 ```
 This tests:
 - Mobile Viewport (iPhone 15 Pro: 393x852) with touch emulation.
@@ -40,7 +40,7 @@ This tests:
 ### Deterministic Anti-Slop Gate (Hallmark `sloplint.mjs`)
 Before delivering any substantial web UI, run the deterministic anti-slop linter:
 ```bash
-node ~/.gemini/config/skills/hallmark/scripts/sloplint.mjs <target_file_or_dir> --render
+node <skills-root>/hallmark/scripts/sloplint.mjs <target_file_or_dir> --render
 ```
 Fix every `FAIL` (and fix or waive every `REFLEX` with a documented reason).
 

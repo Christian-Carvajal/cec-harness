@@ -1,14 +1,14 @@
 # Skill Routing Map (Active + On-Demand `/slash` Specialists)
 
-Pick **1 lead skill per phase** and at most **1-2 specialists**. Skills marked `[DMI]` have `disable-model-invocation: true` (0 Turn-0 tokens); load `~/.gemini/config/skills/<name>/SKILL.md` directly when matched or invoke via `/<name>`.
+Pick **1 lead skill per phase** and at most **1-2 specialists**. Skills marked `[DMI]` have `disable-model-invocation: true` (0 Turn-0 tokens); load `<skills-root>/<name>/SKILL.md` directly when matched or invoke via `/<name>`.
 
 ## 1. Website, UI & Visual Design
 | Task / Phase | Lead & Complementary Skills |
 | :--- | :--- |
-| Blank-slate UI / new landing page / visual direction | `frontend-design` (lead) + `web-design-evidence` (references/brand audit) + `modern-web-guidance` (new HTML/CSS/JS APIs) |
+| Blank-slate UI / new landing page / visual direction | `frontend-design` (lead) + `web-design-evidence` (references/brand audit) + `modern-web-guidance` `[DMI]` (new HTML/CSS/JS APIs) |
 | Operational dashboard, dense table, editor, or fast form | `compact-interface-design` (lead) + `frontend-a11y` |
-| Post-build polish, critique, refinement, or `DESIGN.md` audit | `impeccable` (lead; never for initial blank-slate scaffolding) + `emil-design-eng` (optical polish & spring physics) |
-| Mobile/PWA touch, `100dvh`, safe-area, tap-delay fixes | `mobile-native` + `frontend-a11y` |
+| Post-build polish, critique, refinement, or `DESIGN.md` audit | `impeccable` (lead; never for initial blank-slate scaffolding) + `emil-design-eng` `[DMI]` (optical polish & spring physics) |
+| Mobile/PWA touch, `100dvh`, safe-area, tap-delay fixes | `mobile-native` `[DMI]` + `frontend-a11y` |
 | Pre-delivery UI verification & anti-slop enforcement | `ui-auto-verifier` (`verify_ui.js`, `verify_viewport.js`, `hallmark/scripts/sloplint.mjs --render`) + `neo-responsive-ui-qa` |
 | Code-level Vercel Web Interface Guidelines audit | `web-design-guidelines` `[DMI]` |
 | Dealt theme / interactive Hallmark build | `hallmark` `[DMI]` (invoke explicitly via `/hallmark`; `sloplint.mjs` stays wired into `ui-auto-verifier`) |
@@ -16,7 +16,8 @@ Pick **1 lead skill per phase** and at most **1-2 specialists**. Skills marked `
 | Multi-round visual build with acceptance rubric & stall breaker | `cook` |
 | Original logo, wordmark, monogram, favicon (`16-32 px`) | `logo-design` `[DMI]` |
 | Apple WWDC fluid gestures / React View Transitions | `apple-design` `[DMI]`, `vercel-react-view-transitions` `[DMI]` |
-| Cinematic promo video / motion graphics / complex diagrams | `bang-motion` `[DMI]`, `diagram-design` `[DMI]` |
+| Motion graphics, interactive 3D, scroll choreography, code-rendered launch films | `motion-graphics` `[DMI]` (lean medium router; [toolkit.md](../../motion-graphics/references/toolkit.md)) |
+| Cinematic promo video / complex editorial diagrams | `bang-motion` `[DMI]`, `diagram-design` `[DMI]` |
 | Public website launch SEO / discoverability audit | [public-discoverability.md](public-discoverability.md) + `neo-public-launch-audit` `[DMI]` |
 
 ## 2. Browser Automation, Structured Web Data & Research
@@ -25,7 +26,7 @@ Pick **1 lead skill per phase** and at most **1-2 specialists**. Skills marked `
 | Interactive web browsing, signed-in portals, live UI QA | Host BrowserOS Neo skill (when installed) + `neo-responsive-ui-qa` (active) or matching `neo-*` `[DMI]` recipe (see [browseros-workflows.md](browseros-workflows.md)) |
 | Fast structured public website data (HTTP/JSON, `--no-share`) | `api-anything` `[DMI]` (keep signed-in flows & visual QA in `browseros-neo`) |
 | Primary-source research / fact gathering | `research` `[DMI]` |
-| Long (15+ pages) or scanned PDF extraction (with WinRT OCR) | `python3 -B ~/.gemini/config/skills/task-skill-router/scripts/extract_pdf.py <file> --info` |
+| Long (15+ pages) or scanned PDF extraction (with WinRT OCR) | `python3 -B <skill-dir>/scripts/extract_pdf.py <file> --info` |
 
 ## 3. Coding, Debugging, Review & Architecture
 | Task / Phase | Lead & Complementary Skills |

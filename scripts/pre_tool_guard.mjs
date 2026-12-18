@@ -36,8 +36,44 @@ try {
 const toolName = payload?.toolCall?.name || '';
 const args = payload?.toolCall?.args || {};
 
+function splitShellStatements(cmd) {
+  const parts = [];
+  let current = '';
+  let quote = null;
+  for (let i = 0; i < cmd.length; i++) {
+    const ch = cmd[i];
+    if (quote) {
+      current += ch;
+      if (ch === quote && cmd[i - 1] !== '\\' && cmd[i - 1] !== '`') {
+        quote = null;
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+    if (ch === ';' || ch === '\n' || ch === '\r' || ch === '|') {
+      if (current.trim()) parts.push(current.trim());
+      current = '';
+      continue;
+    }
+    if (ch === '&' && cmd[i + 1] === '&') {
+      if (current.trim()) parts.push(current.trim());
+      current = '';
+      i++;
+      continue;
+    }
+    current += ch;
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
 if (toolName === 'run_command') {
   const cmd = String(args.CommandLine || '');
+  const statements = splitShellStatements(cmd);
 
   // 1. Block inline python -c with escaped quotes (fails in Windows PowerShell 5.1)
   if (/python(?:\.exe)?\s+-c\s+"[^"]*\\"/i.test(cmd)) {
@@ -45,19 +81,21 @@ if (toolName === 'run_command') {
     process.exit(0);
   }
 
-  // 2. Block unbounded recursive scans on home/root/AppData/node_modules
+  // 2. Block unbounded recursive scans on home/root/AppData/node_modules (per statement)
   const homeNorm = os.homedir().replace(/\\/g, '\\\\');
   const homeRe = new RegExp(`(${homeNorm}\\\\?["'\\s]|[A-Z]:\\\\["'\\s]|AppData|node_modules)`, 'i');
-  if (/\bGet-ChildItem\b.*-Recurse/i.test(cmd) && !/-Depth\b/i.test(cmd) && homeRe.test(cmd)) {
-    deny('Scan Scope Guard: Unbounded Get-ChildItem -Recurse on home/root/AppData/node_modules is blocked. Use scoped rg --files or add -Depth.');
-    process.exit(0);
-  }
-  if (/\brg(?:\.exe)?\b/i.test(cmd) && /(node_modules["'\s\\])/i.test(cmd) && !/--glob\s+["']?!node_modules/i.test(cmd)) {
-    deny('Scan Scope Guard: Add scoped exclusions (--glob "!node_modules" --glob "!.git") when scanning broad paths.');
-    process.exit(0);
+  for (const stmt of statements) {
+    if (/\bGet-ChildItem\b.*-Recurse/i.test(stmt) && !/-Depth\b/i.test(stmt) && homeRe.test(stmt)) {
+      deny('Scan Scope Guard: Unbounded Get-ChildItem -Recurse on home/root/AppData/node_modules is blocked. Use scoped rg --files or add -Depth.');
+      process.exit(0);
+    }
+    if (/\brg(?:\.exe)?\b/i.test(stmt) && /(node_modules(?:["'\s\\/]|$))/i.test(stmt) && !/--glob\s+["']?!node_modules/i.test(stmt)) {
+      deny('Scan Scope Guard: Add scoped exclusions (--glob "!node_modules" --glob "!.git") when scanning broad paths.');
+      process.exit(0);
+    }
   }
 
-  // 3. Guard destructive SQL invocations in DB CLIs
+  // 3. Guard destructive SQL invocations in DB CLIs (full command to catch piped SQL)
   if (/\b(psql|sqlite3|sqlcmd|supabase)\b/i.test(cmd) && /\b(DROP\s+TABLE|TRUNCATE\s+TABLE|ALTER\s+TABLE\s+\S+\s+DROP\s+COLUMN)\b/i.test(cmd)) {
     deny('Non-Destructive Data Guard: DROP TABLE, TRUNCATE, and DROP COLUMN require explicit user approval.');
     process.exit(0);

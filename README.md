@@ -1,27 +1,32 @@
 # cec-harness
 
-A lean, token-disciplined, verification-first coding-agent harness for Antigravity (and compatible `SKILL.md` hosts). It combines a 3-layer progressive skill architecture, strict Turn-0 prompt budgets, deterministic UI and workflow linters, runtime tool-boundary safety hooks, and on-demand MCP profiles.
+A lean, token-disciplined, verification-first coding-agent harness for Antigravity, Claude Code, Codex, and compatible `SKILL.md` hosts. It combines a 3-layer progressive skill architecture, strict Turn-0 and Turn-N body budgets, deterministic UI and workflow linters, runtime tool-boundary safety hooks, and on-demand MCP profiles.
 
 ## Architecture Overview
 
-### 1. Progressive 3-Layer Skill Loading
-Instead of dumping dozens of verbose skills into every conversation turn, `cec-harness` splits capabilities into three tiers:
-1. **Always-On Core (`AGENTS.template.md`, `<= 4 KB`):** Strictly universal hard invariants (shell quoting safety, non-destructive SQL, storage/secret isolation, Truth-in-Assurance, execution tiers). Procedural guides live in `skills/task-skill-router/references/procedures.md`.
-2. **Active Auto-Discoverable Skills (`22` skills, every description `<= 180 chars`):** Core coding, debugging, review, security, memory, and website design-verification loop. Strict non-overlapping boundaries prevent collisions (for example, `frontend-design` owns blank-slate direction/wireframes, while `impeccable` owns post-build critique, polish, and `DESIGN.md` audits).
-3. **Zero-Cost `/slash` Specialists (`48` skills with `disable-model-invocation: true`):** Specialized workflows (`hallmark`, `ui-ux-pro-max`, `web-design-guidelines`, `logo-design`, `hindsight`, `cloudflare-security-audit`, `windows-launchers`, `offline-sync-integrity`, 5 `neo-*` macros, IoT, local AI, AST search, and more) cost **0 Turn-0 tokens** while remaining callable via `/skill-name` or routed on demand through `skills/task-skill-router/references/skill-map.md`.
+### 1. Progressive 3-Layer Skill Loading (Turn-0 & Turn-N Budgets)
+Instead of dumping dozens of verbose skills into every conversation turn, `cec-harness` splits capabilities into three tiers with portable `<skill-dir>` / `<skills-root>` paths:
+1. **Always-On Core ([AGENTS.template.md](AGENTS.template.md), `<= 4 KB`):** Strictly universal hard invariants (shell quoting safety, non-destructive SQL, storage/secret isolation, Truth-in-Assurance on Tier 2/3 deliverables, execution tiers with a 2-round visual UI loop). Procedural guides live in [procedures.md](skills/task-skill-router/references/procedures.md).
+2. **Active Auto-Discoverable Skills (`19` skills, every description `<= 180 chars`, Turn-0 ~`2.2k` tokens):** Core coding, debugging, review, security, memory, and lean website design-verification loop (`7` active UI skills instead of crowded stacks). `impeccable` `v4.13.16` stays under `8 KB` (`< 10 KB` active body threshold).
+3. **Zero-Cost `/slash` Specialists (`52` skills with `disable-model-invocation: true`):** Specialized workflows (`emil-design-eng` `<60`-line core + `references/`, `mobile-native` `<60`-line core + `references/`, `modern-web-guidance` `v1.0.5`, `motion-graphics`, `diagram-design` `v2.6.262`, `ui-ux-pro-max` `v2.15.0`, `hallmark`, `web-design-guidelines`, `logo-design`, `hindsight`, `cloudflare-security-audit`, `windows-launchers`, `offline-sync-integrity`, 5 `neo-*` macros, IoT, local AI, AST search, and more) cost **0 Turn-0 tokens** while remaining callable via `/skill-name` or routed on demand through [skill-map.md](skills/task-skill-router/references/skill-map.md).
 
-### 2. Website Design & Deterministic Verification Pipeline
-Every frontend build runs through four non-overlapping stages:
-- **Direction:** `frontend-design` (2nd-gen anti-slop calibration + 2-pass plan/wireframe) or `compact-interface-design` (dense operational dashboards/tables/editors).
-- **Evidence & Platform:** `web-design-evidence` (visual reference taxonomy + live brand token routing) and `modern-web-guidance` (Chrome Baseline HTML/CSS/JS lookup; skipped on Tier 1 copy/CSS edits).
-- **Craft & Accessibility:** `impeccable` (`DESIGN.md` & refinement), `emil-design-eng` (optical radii, layered shadows, spring physics), `mobile-native` (`100dvh`, sticky hover, safe areas, tap delay), and `frontend-a11y` (WCAG 2.2 AA contrast, `44x44px` touch targets, combobox/dialog focus return).
-- **Verification:** `ui-auto-verifier` (`verify_ui.js`, headless browser `verify_viewport.js`, and `hallmark/scripts/sloplint.mjs --render`) paired with `neo-responsive-ui-qa` (1-call desktop `1440x900` + mobile `390x844` BrowserOS Neo QA) and `cook` (bounded build-verify-critique loop with `Propose-Probe-Compose` stall recovery).
+### 2. Website Design, 2-Round Visual Loop & Verification Pipeline
+Substantial visual UI builds are exempt from the Tier 2 `4-8` call cap and run through a disciplined 2-round visual loop:
+- **Round 1 (Direction & Evidence):** Single art-direction lead ([frontend-design](skills/frontend-design/SKILL.md) or [compact-interface-design](skills/compact-interface-design/SKILL.md)) + 1-2 references ([web-design-evidence](skills/web-design-evidence/SKILL.md), [november-2026-sources.md](skills/task-skill-router/references/november-2026-sources.md)) -> build. Load `modern-web-guidance` `v1.0.5`, `motion-graphics`, or `ui-ux-pro-max` `v2.15.0` on demand (`[DMI]`).
+- **Round 2 (Live Visual Critique & Craft):** Capture desktop (`1440x900`) and mobile (`390x844`) screenshots via [neo-responsive-ui-qa](skills/neo-responsive-ui-qa/SKILL.md), inspect rendered pixels, and run a dedicated aesthetic polish pass with [impeccable](skills/impeccable/SKILL.md) (`v4.13.16`) / [cook](skills/cook/SKILL.md) (optionally loading `emil-design-eng` / `mobile-native` `[DMI]` for micro-motion or touch fixes).
+- **Final Deterministic Gate:** Run [ui-auto-verifier](skills/ui-auto-verifier/SKILL.md) (`verify_ui.js`, headless browser `verify_viewport.js`, and `hallmark/scripts/sloplint.mjs --render`) after visual polish.
 
-### 3. Runtime Safety, Linting & MCP Profiles
-- **`scripts/pre_tool_guard.mjs`:** Runtime `PreToolUse` hook blocking PowerShell 5.1 escaped-quote traps, unbounded recursive scans on home/root/`AppData`/`node_modules`, destructive SQL CLI commands, and writes to user-configured read-only directories (`CEC_READONLY_DIRS`).
-- **`scripts/workflow_lint.mjs`:** Enforces `AGENTS` size (`<= 4,000 B`), active skill cap (`<= 23`), description length (`<= 180 chars`), local Markdown link & inline script-path integrity, `inventory.json` policy drift detection, and Turn-0 token telemetry.
-- **`scripts/mcp_profile.mjs`:** Switches `mcp_config.json` atomically between `minimal`, `core`, `rea`, `rust`, and `all` so heavy MCP servers do not burn Turn-0 tokens on everyday chats.
-- **`scripts/leak_scan.mjs`:** Zero-dependency privacy and secret scanner guarding against workstation paths, personal identifiers, private project names, emails, and API key patterns.
+### 3. Evaluation Discipline, Fast Testing & BrowserOS Neo Guardrails
+- **Blind `KEEP_BASE` Routing Evals:** [routing-feedback.md](skills/task-skill-router/references/routing-feedback.md) enforces frozen `dev`/`holdout` sets, bare-model baseline checks, anonymized candidate comparison, shorter-wins tie-breaks, and `E0-E3` evidence tiers before promoting skill edits.
+- **Fast Diff / Failure-First Native Testing:** [skill-map.md](skills/task-skill-router/references/skill-map.md) and [tdd](skills/tdd/SKILL.md) pair fast static gates (`tsc --noEmit`, `py_compile`, `node --check`) with runner-native targeted flags (`pytest --lf -q`, `vitest run --changed --silent=passed-only`, `playwright test --only-changed` / `--last-failed`, `node --test --test-rerun-failures`) during iteration, followed by one full unfiltered affected-suite pass before completion.
+- **BrowserOS Neo Guardrails:** [browseros-workflows.md](skills/task-skill-router/references/browseros-workflows.md) and [neo-responsive-ui-qa](skills/neo-responsive-ui-qa/SKILL.md) enforce the `60s` `run` timeout budget, `try/finally` tab cleanup, and frame-aware completeness checks (`ready.matched`, `snapshot.partial`, `snapshot.frameErrors`, `delta.partial`, `delta.uncomparedFrames`).
+
+### 4. Runtime Safety, Linting, Self-Tests & MCP Profiles
+- **[scripts/pre_tool_guard.mjs](scripts/pre_tool_guard.mjs):** Runtime `PreToolUse` hook with quote-aware multi-statement shell parsing blocking PowerShell 5.1 escaped-quote traps, unbounded recursive scans on home/root/`AppData`/`node_modules`, destructive SQL CLI commands (including piped SQL), and writes to `CEC_READONLY_DIRS`.
+- **[scripts/workflow_lint.mjs](scripts/workflow_lint.mjs):** Enforces `AGENTS` size (`<= 4,000 B`), active skill cap (`<= 23`), description length (`<= 180 chars`), body-byte budgets (`MAX_ACTIVE_BODY_BYTES` warn `> 10 KB` / fail `> 14 KB`, DMI warn `> 18 KB`), local Markdown & `README.md` relative link integrity, inline script-path checks, `inventory.json` policy drift detection, and Turn-0 token telemetry.
+- **[scripts/harness.test.mjs](scripts/harness.test.mjs):** Native `node --test` suite covering `pre_tool_guard.mjs`, `workflow_lint.mjs`, and `install.mjs` (`--dry-run`, `--pack`, and path-traversal rejection).
+- **[scripts/mcp_profile.mjs](scripts/mcp_profile.mjs):** Switches `mcp_config.json` atomically between `minimal`, `core`, `rea`, `rust`, and `all` so heavy MCP servers do not burn Turn-0 tokens on everyday chats.
+- **[scripts/leak_scan.mjs](scripts/leak_scan.mjs):** Zero-dependency privacy and secret scanner guarding against workstation paths, personal identifiers, private project names, emails, and API key patterns.
 
 ---
 
@@ -32,31 +37,39 @@ Every frontend build runs through four non-overlapping stages:
 node install.mjs --dry-run
 ```
 
-### 2. Install Skills (and Optional Helper Scripts)
+### 2. Install Skills by Pack (and Optional Helper Scripts)
+Available `--pack` slices: `core`, `ui`, `security`, `browseros-neo`, `active-only`, and `all` (default).
+
 ```bash
-# Install all 70 skills (22 active + 48 zero-cost /slash DMI) to ~/.gemini/config/skills
-node install.mjs
+# Install all 71 skills (19 active + 52 zero-cost /slash DMI)
+node install.mjs --pack all --target ~/.gemini/config/skills
 
-# Or install only the 22 active core skills
-node install.mjs --pack active-only
+# Or install a focused pack (works with ~/.claude/skills or ~/.codex/skills too)
+node install.mjs --pack core --target ~/.codex/skills
+node install.mjs --pack ui --target ~/.claude/skills
+node install.mjs --pack security --target ~/.gemini/config/skills
+node install.mjs --pack browseros-neo --target ~/.gemini/config/skills
+node install.mjs --pack active-only --target ~/.gemini/config/skills
 
-# Include portable scripts (workflow_lint, mcp_profile, pre_tool_guard, leak_scan)
-node install.mjs --with-scripts --target ~/.gemini/config/skills
+# Include portable helper scripts (workflow_lint, mcp_profile, pre_tool_guard, leak_scan)
+node install.mjs --pack core --with-scripts --target ~/.gemini/config/skills
 ```
+
 Every overwrite saves a SHA-256-verified backup **outside** `skills/` (`.cec-harness-backups/<timestamp>/`) with an `install_manifest.json` for clean rollback:
 ```bash
 node install.mjs --uninstall "<path-to-install_manifest.json>"
 ```
 
 ### 3. Configure Rules & MCP Profiles
-1. Copy `AGENTS.template.md` to `~/.gemini/config/AGENTS.md` and replace `<CONFIG_DIR>` / `<WORKSPACE>`.
-2. Copy `mcp_config.example.json` and `mcp_config.profiles.example.json` to `~/.gemini/config/` (dropping `.example`) and fill in your local server paths.
+1. Copy [AGENTS.template.md](AGENTS.template.md) to `<CONFIG_DIR>/AGENTS.md` and replace `<CONFIG_DIR>` / `<WORKSPACE>`.
+2. Copy [mcp_config.example.json](mcp_config.example.json) and [mcp_config.profiles.example.json](mcp_config.profiles.example.json) to `<CONFIG_DIR>/` (dropping `.example`). `codebase-memory` invokes `codebase-memory-mcp` from `PATH` (compatible with both global npm installs and standalone native binaries).
 3. Switch MCP profiles anytime:
    ```bash
    node scripts/mcp_profile.mjs core     # minimal | core | rea | rust | all | --status
    ```
 4. Validate your setup:
    ```bash
+   node --test scripts/harness.test.mjs
    node scripts/workflow_lint.mjs --sync
    node scripts/workflow_lint.mjs
    node scripts/leak_scan.mjs
@@ -66,10 +79,10 @@ node install.mjs --uninstall "<path-to-install_manifest.json>"
 ---
 
 ## Repository Structure
-- `AGENTS.template.md` - Portable global hard-invariants template (`<= 4 KB`)
-- `skills/` - `70` curated skills (`22` active auto-discoverable, `48` `/slash` DMI)
-- `scripts/` - `workflow_lint.mjs`, `mcp_profile.mjs`, `pre_tool_guard.mjs`, `leak_scan.mjs`
-- `install.mjs` - Cross-platform verified installer & uninstaller
-- `mcp_config.example.json` & `mcp_config.profiles.example.json` - Sanitized MCP templates
-- `ATTRIBUTIONS.md` - Upstream credits and pre-publish third-party license review notes
-- `LICENSE` - MIT License for original harness scripts, docs, and templates
+- [AGENTS.template.md](AGENTS.template.md) - Portable global hard-invariants template (`<= 4 KB`)
+- `skills/` - `71` curated skills (`19` active auto-discoverable, `52` `/slash` DMI; zero hardcoded `~/.gemini/config/skills/` paths)
+- `scripts/` - `workflow_lint.mjs`, `mcp_profile.mjs`, `pre_tool_guard.mjs`, `leak_scan.mjs`, `harness.test.mjs`
+- [install.mjs](install.mjs) - Cross-platform verified pack installer & uninstaller
+- [mcp_config.example.json](mcp_config.example.json) & [mcp_config.profiles.example.json](mcp_config.profiles.example.json) - Sanitized MCP templates
+- [ATTRIBUTIONS.md](ATTRIBUTIONS.md) - Upstream credits and pre-publish third-party license review notes
+- [LICENSE](LICENSE) - MIT License for original harness scripts, docs, and templates
