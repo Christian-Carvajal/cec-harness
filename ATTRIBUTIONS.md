@@ -35,6 +35,6 @@ Original harness documentation, templates, scripts (`scripts/workflow_lint.mjs`,
 
 ## 2. Original & Adapted Harness Skills (MIT)
 
-Covered under this repository's root `LICENSE` (MIT):
+Authored and maintained by Christian Ezekiel L. Carvajal ([@Christian-Carvajal](https://github.com/Christian-Carvajal)) under this repository's root `LICENSE` (MIT):
 - `resume-maker` (original Harvard OCS Markdown, CSS/HTML, and LaTeX templates)
 - `codebase-memory`, `local-memory`, `ui-auto-verifier`, `gold-standard-security-foundation`, `intentional-document-design`, `ecc-jit-manager`, `post-incident-activity`

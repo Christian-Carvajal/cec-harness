@@ -106,6 +106,13 @@ for (const filePath of files) {
         if (rule.id === 'personal-handle-chris' && rel.replace(/\\/g, '/').endsWith('hallmark/scripts/photos.json')) {
           continue;
         }
+        const normRel = rel.replace(/\\/g, '/');
+        if (
+          (rule.id === 'personal-surname' || rule.id === 'personal-full-name') &&
+          (normRel === 'LICENSE' || normRel === 'README.md' || normRel === 'ATTRIBUTIONS.md')
+        ) {
+          continue;
+        }
         findings.push({
           file: rel,
           line: idx + 1,
