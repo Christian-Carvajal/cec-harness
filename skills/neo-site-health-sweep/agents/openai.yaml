@@ -1,0 +1,6 @@
+interface:
+  display_name: "Neo Site Health Sweep"
+  short_description: "Sweep a site for broken links, images and a11y gaps"
+  default_prompt: "Use $neo-site-health-sweep for the matching BrowserOS Neo workflow."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Hindsight"
+  short_description: "Record verified lessons from a completed task"
+policy:
+  allow_implicit_invocation: false

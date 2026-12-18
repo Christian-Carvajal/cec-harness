@@ -1,0 +1,138 @@
+%-------------------------
+% Harvard Standard Resume in LaTeX
+% Formatted to Harvard OCS Specifications
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins to Harvard standard 0.5in
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.0in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, label=\textbullet]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Firstname Lastname} \\ \vspace{2pt}
+    \small City, State $|$ (555) 000-0000 $|$ \href{mailto:email@example.com}{\underline{email@example.com}} $|$ 
+    \href{https://linkedin.com/in/username}{\underline{linkedin.com/in/username}} $|$
+    \href{https://github.com/username}{\underline{github.com/username}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University Name}{City, State}
+      {Bachelor of Science in Computer Science; GPA: 3.8/4.0}{Month Year -- Month Year}
+      \resumeItemListStart
+        \resumeItem{Dean's Honor List (All Semesters)}
+        \resumeItem{\textbf{Relevant Coursework:} Data Structures, Algorithms, Operating Systems, Database Systems, Network Security}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, TypeScript, JavaScript, SQL, C++, HTML/CSS} \\
+     \textbf{Frameworks \& Libraries}{: React, Vite, Node.js, FastAPI, Tailwind CSS} \\
+     \textbf{Developer Tools}{: Git, GitHub, Docker, Linux, Supabase, Google Cloud Platform} \\
+     \textbf{Core Competencies}{: Full-Stack Development, REST APIs, Cryptographic Verification, Data Modeling}
+    }}
+ \end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Organization / Company Name}{City, State}
+      {Software Engineering Intern}{Month Year -- Month Year}
+      \resumeItemListStart
+        \resumeItem{Architected and implemented responsive frontend components using React and Tailwind CSS, improving load speed by 28\%.}
+        \resumeItem{Automated data validation pipelines with Python scripts, reducing manual verification overhead by 5 hours weekly.}
+        \resumeItem{Collaborated with a cross-functional team of 4 engineers using Git workflows, code reviews, and weekly agile sprints.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Project Title} $|$ \emph{Python, FastAPI, SQLite}}{Month Year}
+          \resumeItemListStart
+            \resumeItem{Engineered a high-performance REST API handling 1,000+ daily requests with structured error boundaries and request throttling.}
+            \resumeItem{Implemented relational database schemas with index optimizations, cutting search query execution time by 40\%.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Interactive Study Platform} $|$ \emph{TypeScript, React, Vite}}{Month Year}
+          \resumeItemListStart
+            \resumeItem{Built and published interactive reviewer web app serving 15+ course quizzes with zero external runtime dependencies.}
+            \resumeItem{Optimized asset delivery and CSS layout bounds, ensuring full cross-device responsiveness with zero horizontal overflow.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-------------------------------------------
+\end{document}

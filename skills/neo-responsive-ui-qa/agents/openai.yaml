@@ -1,0 +1,6 @@
+interface:
+  display_name: "Neo Responsive UI QA"
+  short_description: "Run desktop and mobile UI QA checks in one browser call"
+  default_prompt: "Use $neo-responsive-ui-qa for the matching BrowserOS Neo workflow."
+policy:
+  allow_implicit_invocation: true

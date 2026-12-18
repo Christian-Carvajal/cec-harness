@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+.local/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+mcp_config.json
+mcp_config.profiles.json
+config.json
+.cec-harness-backups/

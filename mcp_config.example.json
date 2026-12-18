@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "codebase-memory": {
+      "command": "node",
+      "args": [
+        "<PATH_TO_GLOBAL_NODE_MODULES>/codebase-memory-mcp/bin.js"
+      ]
+    },
+    "local-memory": {
+      "command": "python3",
+      "args": [
+        "<PATH_TO_LOCAL_MEMORY_SERVER>/local_memory_server.py"
+      ]
+    }
+  }
+}

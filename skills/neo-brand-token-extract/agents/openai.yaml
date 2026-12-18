@@ -1,0 +1,6 @@
+interface:
+  display_name: "Neo Brand Token Extract"
+  short_description: "Extract rendered fonts, palette, radii and CSS variables"
+  default_prompt: "Use $neo-brand-token-extract for the matching BrowserOS Neo workflow."
+policy:
+  allow_implicit_invocation: true

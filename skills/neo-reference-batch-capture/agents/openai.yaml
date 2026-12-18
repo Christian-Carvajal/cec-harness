@@ -1,0 +1,6 @@
+interface:
+  display_name: "Neo Reference Batch Capture"
+  short_description: "Capture 2-5 visual reference sites in parallel in one call"
+  default_prompt: "Use $neo-reference-batch-capture for the matching BrowserOS Neo workflow."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Frontend Design"
+  short_description: "Task-focused frontend design guidance"
+policy:
+  allow_implicit_invocation: true

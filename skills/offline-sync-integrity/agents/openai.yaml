@@ -1,0 +1,6 @@
+interface:
+  display_name: "Offline Sync Integrity"
+  short_description: "Prevent lost entries and repeated mutation effects"
+  default_prompt: "Use $offline-sync-integrity for the relevant workflow in this project."
+policy:
+  allow_implicit_invocation: true

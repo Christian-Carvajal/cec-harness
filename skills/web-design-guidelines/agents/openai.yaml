@@ -1,0 +1,5 @@
+interface:
+  display_name: "Web Design Guidelines"
+  short_description: "Task-focused web design guidelines guidance"
+policy:
+  allow_implicit_invocation: true

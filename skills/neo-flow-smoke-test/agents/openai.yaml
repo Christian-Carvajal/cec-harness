@@ -1,0 +1,6 @@
+interface:
+  display_name: "Neo Flow Smoke Test"
+  short_description: "Run a multi-step interactive UI flow smoke test in one call"
+  default_prompt: "Use $neo-flow-smoke-test for the matching BrowserOS Neo workflow."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Windows Launchers"
+  short_description: "Make native setup and launch scripts dependable"
+  default_prompt: "Use $windows-launchers for the relevant workflow in this project."
+policy:
+  allow_implicit_invocation: true

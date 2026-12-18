@@ -1,0 +1,6 @@
+interface:
+  display_name: "Compact Interface Design"
+  short_description: "Improve useful density across desktop and mobile"
+  default_prompt: "Use $compact-interface-design for the relevant workflow in this project."
+policy:
+  allow_implicit_invocation: true

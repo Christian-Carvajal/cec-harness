@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Harvard Standard Resume</title>
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.5in 0.6in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, "Garamond", Georgia, serif;
+      font-size: 10pt;
+      line-height: 1.25;
+      color: #111111;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .resume-container {
+      width: 100%;
+      max-width: 8.5in;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 10pt;
+    }
+
+    .header .name {
+      font-size: 18pt;
+      font-weight: bold;
+      letter-spacing: 0.5pt;
+      text-transform: uppercase;
+      margin-bottom: 3pt;
+    }
+
+    .header .contact-info {
+      font-size: 9.5pt;
+      color: #222222;
+    }
+
+    .header .contact-info a {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .header .contact-info .sep {
+      margin: 0 4pt;
+      color: #666666;
+    }
+
+    .section {
+      margin-bottom: 9pt;
+    }
+
+    .section-title {
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5pt;
+      border-bottom: 1pt solid #111111;
+      padding-bottom: 1.5pt;
+      margin-bottom: 4pt;
+    }
+
+    .entry {
+      margin-bottom: 5pt;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .row-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .bold {
+      font-weight: bold;
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    .right-align {
+      text-align: right;
+      white-space: nowrap;
+      font-size: 9.5pt;
+    }
+
+    ul.bullets {
+      margin-top: 2pt;
+      margin-left: 16pt;
+      list-style-type: disc;
+    }
+
+    ul.bullets li {
+      margin-bottom: 1.5pt;
+      text-align: justify;
+      font-size: 9.5pt;
+      line-height: 1.25;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-block {
+      font-size: 9.5pt;
+      line-height: 1.35;
+    }
+
+    .skills-block .category {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-container">
+    <header class="header">
+      <div class="name">FIRSTNAME LASTNAME</div>
+      <div class="contact-info">
+        City, State &bull; (555) 000-0000 &bull; email@example.com &bull; linkedin.com/in/username &bull; github.com/username
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-title">Education</div>
+      <div class="entry">
+        <div class="row-flex">
+          <span class="bold">University Name</span>
+          <span class="right-align">City, State</span>
+        </div>
+        <div class="row-flex">
+          <span class="italic">Bachelor of Science in Computer Science</span>
+          <span class="right-align italic">Expected Month Year</span>
+        </div>
+        <ul class="bullets">
+          <li>GPA: 3.8/4.0 &bull; Dean's Honor List (All Semesters)</li>
+          <li><strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Operating Systems, Database Management Systems, Network Security, Computer Architecture</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Technical Skills</div>
+      <div class="skills-block">
+        <div><span class="category">Languages:</span> Python, TypeScript, JavaScript, SQL, C++, HTML/CSS</div>
+        <div><span class="category">Frameworks &amp; Libraries:</span> React, Vite, Node.js, FastAPI, Tailwind CSS</div>
+        <div><span class="category">Developer Tools &amp; Platforms:</span> Git, GitHub, Docker, Linux (Ubuntu/Debian), Supabase, Google Cloud Platform</div>
+        <div><span class="category">Core Competencies:</span> Full-Stack Web Development, REST APIs, Cryptographic File Verification, Relational Data Modeling</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Experience</div>
+      <div class="entry">
+        <div class="row-flex">
+          <span class="bold">Organization / Company Name</span>
+          <span class="right-align">City, State</span>
+        </div>
+        <div class="row-flex">
+          <span class="italic">Software Engineering Intern / Role Title</span>
+          <span class="right-align italic">Month Year &ndash; Month Year</span>
+        </div>
+        <ul class="bullets">
+          <li>Architected and implemented responsive frontend components using React and Tailwind CSS, improving page load speed by 28%.</li>
+          <li>Automated data validation pipelines with Python scripts, reducing manual verification overhead by 5 hours weekly.</li>
+          <li>Collaborated with a cross-functional team of 4 engineers using Git workflows, code reviews, and weekly agile sprints.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Projects</div>
+      <div class="entry">
+        <div class="row-flex">
+          <span class="bold">Project Title</span> | <span class="italic">Python, FastAPI, SQLite</span>
+          <span class="right-align italic">Month Year</span>
+        </div>
+        <ul class="bullets">
+          <li>Engineered a high-performance REST API handling 1,000+ daily requests with structured error boundaries and request throttling.</li>
+          <li>Implemented relational database schemas with index optimizations, cutting search query execution time by 40%.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="row-flex">
+          <span class="bold">Interactive Study Platform</span> | <span class="italic">TypeScript, React, Vite</span>
+          <span class="right-align italic">Month Year</span>
+        </div>
+        <ul class="bullets">
+          <li>Built and published interactive reviewer web app serving 15+ course quizzes with zero external runtime dependencies.</li>
+          <li>Optimized asset delivery and CSS layout bounds, ensuring full cross-device responsiveness with zero horizontal overflow.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

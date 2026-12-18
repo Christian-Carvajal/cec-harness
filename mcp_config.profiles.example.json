@@ -1,0 +1,62 @@
+{
+  "servers": {
+    "codebase-memory": {
+      "command": "node",
+      "args": [
+        "<PATH_TO_GLOBAL_NODE_MODULES>/codebase-memory-mcp/bin.js"
+      ]
+    },
+    "local-memory": {
+      "command": "python3",
+      "args": [
+        "<PATH_TO_LOCAL_MEMORY_SERVER>/local_memory_server.py"
+      ]
+    },
+    "browseros-neo": {
+      "serverUrl": "http://127.0.0.1:9011/mcp"
+    },
+    "rust-anything": {
+      "command": "<PATH_TO_RUST_ANYTHING_BINARY>",
+      "args": [
+        "mcp"
+      ]
+    },
+    "rea": {
+      "command": "node",
+      "args": [
+        "<PATH_TO_GLOBAL_NODE_MODULES>/rea-agents/scripts/rea.mjs",
+        "mcp"
+      ]
+    }
+  },
+  "profiles": {
+    "minimal": [
+      "codebase-memory",
+      "local-memory"
+    ],
+    "core": [
+      "codebase-memory",
+      "local-memory",
+      "browseros-neo"
+    ],
+    "rea": [
+      "codebase-memory",
+      "local-memory",
+      "browseros-neo",
+      "rea"
+    ],
+    "rust": [
+      "codebase-memory",
+      "local-memory",
+      "browseros-neo",
+      "rust-anything"
+    ],
+    "all": [
+      "codebase-memory",
+      "local-memory",
+      "browseros-neo",
+      "rust-anything",
+      "rea"
+    ]
+  }
+}
