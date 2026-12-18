@@ -1,6 +1,6 @@
 # cec-harness
 
-**Author:** Christian Ezekiel L. Carvajal ([@Christian-Carvajal](https://github.com/Christian-Carvajal))
+**Author:** Christian Ezekiel Carvajal ([@Christian-Carvajal](https://github.com/Christian-Carvajal))
 
 A lean, token-disciplined, verification-first coding-agent harness for Antigravity, Claude Code, Codex, and compatible `SKILL.md` hosts. It combines a 3-layer progressive skill architecture, strict Turn-0 and Turn-N body budgets, deterministic UI and workflow linters, runtime tool-boundary safety hooks, and on-demand MCP profiles.
 
@@ -104,4 +104,4 @@ node install.mjs --uninstall "<path-to-install_manifest.json>"
 - [hooks.example.json](hooks.example.json) - Ready-to-copy `PreToolUse` safety hook config for `pre_tool_guard.mjs`
 - [mcp_config.example.json](mcp_config.example.json) & [mcp_config.profiles.example.json](mcp_config.profiles.example.json) - Sanitized MCP templates
 - [ATTRIBUTIONS.md](ATTRIBUTIONS.md) - Upstream credits and pre-publish third-party license review notes
-- [LICENSE](LICENSE) - MIT License (Copyright (c) 2026 Christian Ezekiel L. Carvajal) for original harness scripts, docs, and templates
+- [LICENSE](LICENSE) - MIT License (Copyright (c) 2026 Christian Ezekiel Carvajal) for original harness scripts, docs, and templates
