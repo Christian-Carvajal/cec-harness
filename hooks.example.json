@@ -1,0 +1,17 @@
+{
+  "good-fit-guardrails": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/pre_tool_guard.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

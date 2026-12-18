@@ -30,6 +30,21 @@ Substantial visual UI builds are exempt from the Tier 2 `4-8` call cap and run t
 
 ---
 
+## Prerequisites
+
+| Requirement | Level | Used By |
+| :--- | :--- | :--- |
+| **Node.js 18+** | Required | `install.mjs`, `workflow_lint.mjs`, `pre_tool_guard.mjs`, `mcp_profile.mjs`, `leak_scan.mjs`, `harness.test.mjs`, static `hallmark/sloplint.mjs` |
+| **Global `jsdom` + `puppeteer-core` + Chrome/Edge** | Optional (`npm i -g jsdom puppeteer-core`) | `ui-auto-verifier` (`verify_ui.js`, `verify_viewport.js`) and `hallmark/sloplint.mjs --render` |
+| **Python 3** | Optional (stdlib only) | `de-ai-writing/scripts/de_ai.py` (`.md`/`.txt`/text), `ui-ux-pro-max/scripts/search.py`, `icm-architect/scripts/*.py` |
+| **`pymupdf` / `python-docx`** | Optional (`pip install`) | `task-skill-router/scripts/extract_pdf.py` (long/scanned PDFs) and `.docx` mode in `de_ai.py` |
+| **`skillspector` & fast CLIs (`rg`, `sg`, `uv`, `ruff`, `biome`)** | Optional | Third-party skill security gate (`AGENTS.template.md`, `ecc-jit-manager`) and fast local search/lint |
+| **MCP Servers** | Optional | `codebase-memory-mcp`, your local-memory server, and BrowserOS Neo (`127.0.0.1:9011/mcp`) |
+
+All 71 Markdown skills work without any optional packages installed; optional tools only power the specific verification scripts or MCP workflows listed above.
+
+---
+
 ## Quickstart
 
 ### 1. Preview Install (No Files Modified)
@@ -60,21 +75,22 @@ Every overwrite saves a SHA-256-verified backup **outside** `skills/` (`.cec-har
 node install.mjs --uninstall "<path-to-install_manifest.json>"
 ```
 
-### 3. Configure Rules & MCP Profiles
+### 3. Configure Rules, Safety Hooks & MCP Profiles
 1. Copy [AGENTS.template.md](AGENTS.template.md) to `<CONFIG_DIR>/AGENTS.md` and replace `<CONFIG_DIR>` / `<WORKSPACE>`.
-2. Copy [mcp_config.example.json](mcp_config.example.json) and [mcp_config.profiles.example.json](mcp_config.profiles.example.json) to `<CONFIG_DIR>/` (dropping `.example`). `codebase-memory` invokes `codebase-memory-mcp` from `PATH` (compatible with both global npm installs and standalone native binaries).
-3. Switch MCP profiles anytime:
+2. Copy [hooks.example.json](hooks.example.json) to `<CONFIG_DIR>/hooks.json` (after installing scripts with `--with-scripts`) to activate the runtime `PreToolUse` safety hook (`pre_tool_guard.mjs`). Set `CEC_READONLY_DIRS` in your environment to protect read-only directories.
+3. Copy [mcp_config.example.json](mcp_config.example.json) and [mcp_config.profiles.example.json](mcp_config.profiles.example.json) to `<CONFIG_DIR>/` (dropping `.example`). `codebase-memory` invokes `codebase-memory-mcp` from `PATH` (compatible with both global npm installs and standalone native binaries).
+4. Switch MCP profiles anytime:
    ```bash
    node scripts/mcp_profile.mjs core     # minimal | core | rea | rust | all | --status
    ```
-4. Validate your setup:
+5. Validate your setup:
    ```bash
    node --test scripts/harness.test.mjs
    node scripts/workflow_lint.mjs --sync
    node scripts/workflow_lint.mjs
    node scripts/leak_scan.mjs
    ```
-5. Open a fresh chat so your host reloads skill and MCP discovery.
+6. Open a fresh chat so your host reloads skill and MCP discovery.
 
 ---
 
@@ -83,6 +99,7 @@ node install.mjs --uninstall "<path-to-install_manifest.json>"
 - `skills/` - `71` curated skills (`19` active auto-discoverable, `52` `/slash` DMI; zero hardcoded `~/.gemini/config/skills/` paths)
 - `scripts/` - `workflow_lint.mjs`, `mcp_profile.mjs`, `pre_tool_guard.mjs`, `leak_scan.mjs`, `harness.test.mjs`
 - [install.mjs](install.mjs) - Cross-platform verified pack installer & uninstaller
+- [hooks.example.json](hooks.example.json) - Ready-to-copy `PreToolUse` safety hook config for `pre_tool_guard.mjs`
 - [mcp_config.example.json](mcp_config.example.json) & [mcp_config.profiles.example.json](mcp_config.profiles.example.json) - Sanitized MCP templates
 - [ATTRIBUTIONS.md](ATTRIBUTIONS.md) - Upstream credits and pre-publish third-party license review notes
 - [LICENSE](LICENSE) - MIT License for original harness scripts, docs, and templates

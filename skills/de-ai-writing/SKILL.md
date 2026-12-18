@@ -77,15 +77,15 @@ Eliminate or rewrite these formulaic phrases immediately:
 
 ---
 
-## 4. CLI Verification Tool: `de-ai`
-Audit or clean any file or paragraph from the command line:
+## 4. Bundled CLI Verification Tool (`scripts/de_ai.py`)
+Audit or clean any Markdown, text, or DOCX file (Python 3 stdlib; install optional `python-docx` for `.docx` files):
 ```bash
-# Audit any document (DOCX, MD, TXT) for AI tells and slop score
-de-ai audit "Reflection_Essay.docx"
+# Audit any document (MD, TXT, or DOCX with python-docx) for AI tells and slop score
+python3 -B <skill-dir>/scripts/de_ai.py audit "Reflection_Essay.md"
 
 # Clean and rewrite document in-place or to a new file
-de-ai clean "draft_essay.docx" --out "submission_clean.docx"
+python3 -B <skill-dir>/scripts/de_ai.py clean "draft_essay.md" --out "submission_clean.md"
 
 # Instant text check
-de-ai text "In today's rapidly evolving world, we must leverage cutting-edge tech..."
+python3 -B <skill-dir>/scripts/de_ai.py text "In today's rapidly evolving world, we must leverage cutting-edge tech..."
 ```

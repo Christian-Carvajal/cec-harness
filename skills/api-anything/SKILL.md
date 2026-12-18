@@ -15,7 +15,7 @@ api-anything calls a website's own data requests directly. A shared catalog hold
 people's agents learned from public pages; a missing one is learned in one call. Sessions and
 cookies stay on this machine.
 
-Use the MCP tools when connected, or run pinned CLI `npx.cmd -y api-anything@0.7.0 --no-share` (`--no-share` privacy default prevents uploading newly learned ops; add `--local-only` for zero catalog traffic):
+Use the MCP tools when connected, or run pinned CLI `npx -y api-anything@0.7.0 --no-share` (use `npx.cmd` on Windows PowerShell; `--no-share` privacy default prevents uploading newly learned ops; add `--local-only` for zero catalog traffic):
 `search`, `ops`, `call`, `learn`, and `api-anything <command> --help` for the rest. Keep interactive browsing, signed-in flows, and visual UI QA in BrowserOS Neo. A failure in
 either carries `class`, `reason` and `next`.
 

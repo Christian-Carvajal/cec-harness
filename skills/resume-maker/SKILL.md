@@ -98,8 +98,15 @@ Accomplished [X], as measured by [Y], by doing [Z]
 
 When generating the deliverable:
 1. Copy or populate `templates/harvard_template.html` with candidate data.
-2. Compile headless directly to PDF via Microsoft Edge:
-   ```powershell
-   & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer --print-to-pdf="<out_path>\resume.pdf" "file:///<in_path>\resume.html"
+2. Compile headless directly to PDF via Chromium, Google Chrome, or Microsoft Edge:
+   ```bash
+   # macOS
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="<out_path>/resume.pdf" "file://<in_path>/resume.html"
+
+   # Linux
+   google-chrome --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="<out_path>/resume.pdf" "file://<in_path>/resume.html"
+
+   # Windows (PowerShell: Edge or Chrome)
+   & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="<out_path>\resume.pdf" "file:///<in_path>\resume.html"
    ```
 3. Verify that the output strictly measures **1 page** with zero trailing blank sheets.
