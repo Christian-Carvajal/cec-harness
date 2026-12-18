@@ -93,7 +93,7 @@
     "invocation_policy": "automatic_when_relevant",
     "description_chars": 157,
     "description": "Design or refine dense operational dashboards, tables, editors, and fast forms without inflating typography on wide screens or hiding primary work on mobile.",
-    "has_license": false
+    "has_license": true
   },
   {
     "name": "cook",
@@ -373,7 +373,7 @@
     "invocation_policy": "explicit_only_dmi",
     "description_chars": 193,
     "description": "Build or debug offline mutation queues, retry-safe batch synchronization and date grouping in local-first web apps. Use when reconnects lose entries, duplicate effects or shift calendar totals.",
-    "has_license": false
+    "has_license": true
   },
   {
     "name": "ponytail",
@@ -485,7 +485,7 @@
     "invocation_policy": "automatic_when_relevant",
     "description_chars": 158,
     "description": "Select and sequence installed skills by phase (1 lead + 1-2 specialists max), project handoffs, browser QA, public releases, and on-demand /slash specialists.",
-    "has_license": false
+    "has_license": true
   },
   {
     "name": "tdd",
@@ -533,7 +533,7 @@
     "invocation_policy": "automatic_when_relevant",
     "description_chars": 136,
     "description": "Gather public web design references, audit live brand tokens, and route multi-viewport rendered UI QA via BrowserOS Neo or host browser.",
-    "has_license": false
+    "has_license": true
   },
   {
     "name": "web-design-guidelines",
@@ -549,7 +549,7 @@
     "invocation_policy": "explicit_only_dmi",
     "description_chars": 208,
     "description": "Create or repair native Windows setup and launch scripts, desktop shortcuts and local server lifecycle tooling. Use for working-directory drift, pinned toolchains, encoding errors and port ownership problems.",
-    "has_license": false
+    "has_license": true
   },
   {
     "name": "wizard",
