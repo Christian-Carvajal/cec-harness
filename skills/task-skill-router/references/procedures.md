@@ -30,6 +30,17 @@ Procedural workflows kept out of always-on `AGENTS.md` to preserve Turn-0 token 
 - Keep heavy domain plugins disabled in `config.json` until actively needed.
 - Keep heavy MCP servers (`rea`, `rust-anything`) in `<CONFIG_DIR>/mcp_config.profiles.json`. Switch cleanly via:
   ```bash
-  node ~/.gemini/config/scripts/mcp_profile.mjs <minimal|core|rea|rust|all|--status>
+  node <CONFIG_DIR>/scripts/mcp_profile.mjs <minimal|core|rea|rust|all|--status>
   ```
   Then start a fresh chat or reload your host so MCP tool discovery updates.
+
+## 6. GitHub Pre-Push Checkpoint (Applies to All GitHub Projects)
+- **Never commit and push immediately** when publishing or updating a GitHub repository.
+- Before `git commit` / `git push`:
+  1. Run all local verification gates first (unit tests, linters, leak/secret scans, syntax/build checks).
+  2. Pause and present a concise **Pre-Push Checkpoint** listing:
+     - Exact changed/added/deleted files (`git status -s`) and gate results.
+     - Proposed Conventional Commit message.
+     - Any judgment calls, assumed defaults (naming, wording, optional polish), or follow-up tweaks the user might want folded into the same commit.
+  3. Wait for explicit user approval before committing and pushing so git history stays clean with zero throwaway follow-up commits.
+  4. Skip the pause only when the user explicitly pre-approved the exact diff + commit + push in the same turn and zero unconfirmed choices remain.

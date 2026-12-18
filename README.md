@@ -29,6 +29,7 @@ Substantial visual UI builds are exempt from the Tier 2 `4-8` call cap and run t
 - **[scripts/harness.test.mjs](scripts/harness.test.mjs):** Native `node --test` suite covering `pre_tool_guard.mjs`, `workflow_lint.mjs`, and `install.mjs` (`--dry-run`, `--pack`, and path-traversal rejection).
 - **[scripts/mcp_profile.mjs](scripts/mcp_profile.mjs):** Switches `mcp_config.json` atomically between `minimal`, `core`, `rea`, `rust`, and `all` so heavy MCP servers do not burn Turn-0 tokens on everyday chats.
 - **[scripts/leak_scan.mjs](scripts/leak_scan.mjs):** Zero-dependency privacy and secret scanner guarding against workstation paths, personal identifiers, private project names, emails, and API key patterns.
+- **GitHub Pre-Push Checkpoint ([procedures.md](skills/task-skill-router/references/procedures.md)):** Runs local tests, linters, and leak scans, then pauses with changed files, proposed commit message, and open tweaks for user approval before `git commit`/`git push`.
 
 ---
 
