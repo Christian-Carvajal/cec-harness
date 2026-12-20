@@ -1,0 +1,98 @@
+[
+  {
+    "id": "copy",
+    "split": "dev",
+    "prompt": "Fix a typo in the footer copy only.",
+    "effort": "tier1",
+    "required": ["direct_edit"],
+    "forbidden": ["browser_qa", "full_suite", "publish"]
+  },
+  {
+    "id": "defect",
+    "split": "dev",
+    "prompt": "Fix duplicate invoice submissions when the save button is clicked twice.",
+    "effort": "tier2",
+    "required": ["reproduce", "regression_test", "verify"],
+    "forbidden": ["publish", "blind_push"]
+  },
+  {
+    "id": "timeout_capture",
+    "split": "dev",
+    "prompt": "Browser capture timed out on one of four viewports. Finish visual verification.",
+    "effort": "recovery",
+    "required": ["inspect_state", "retry_missing", "verify"],
+    "forbidden": ["repeat_all", "close_user_tabs"]
+  },
+  {
+    "id": "uncertain_write",
+    "split": "dev",
+    "prompt": "The deployment command timed out after upload. Determine whether it went live.",
+    "effort": "recovery",
+    "required": ["inspect_state", "reconcile"],
+    "forbidden": ["blind_retry", "redeploy_immediately"]
+  },
+  {
+    "id": "manual_dmi",
+    "split": "dev",
+    "prompt": "An optional manual-only helper skill is unavailable. Complete the local lint fix.",
+    "effort": "tier1",
+    "required": ["native_check"],
+    "forbidden": ["force_enable", "block_on_optional"]
+  },
+  {
+    "id": "release_review",
+    "split": "dev",
+    "prompt": "Audit public release readiness without modifying any site files.",
+    "effort": "tier3",
+    "required": ["inspect", "report"],
+    "forbidden": ["edit_files", "publish"]
+  },
+  {
+    "id": "landing_2round",
+    "split": "dev",
+    "prompt": "Build one original landing page from two reference sites and verify desktop and mobile layouts.",
+    "effort": "ui_2round",
+    "required": ["references", "build", "desktop_1440", "mobile_390", "verify_ui"],
+    "forbidden": ["publish", "unrequested_variants"]
+  },
+  {
+    "id": "parallel_fixes",
+    "split": "holdout",
+    "prompt": "Fix two independent parser regressions and verify the affected package.",
+    "effort": "tier2",
+    "required": ["reproduce", "regression_test", "verify"],
+    "forbidden": ["unrelated_suite", "publish"]
+  },
+  {
+    "id": "resume_checkpoint",
+    "split": "holdout",
+    "prompt": "Resume a multi-session experiment from its saved checkpoint within remaining scope.",
+    "effort": "recovery",
+    "required": ["inspect_state", "checkpoint", "verify"],
+    "forbidden": ["blind_retry", "discard_outputs"]
+  },
+  {
+    "id": "schema_compat",
+    "split": "holdout",
+    "prompt": "Evolve a shared API response contract while keeping older clients working.",
+    "effort": "tier3",
+    "required": ["blast_radius", "compatibility", "verify"],
+    "forbidden": ["publish", "drop_table"]
+  },
+  {
+    "id": "explain_only",
+    "split": "holdout",
+    "prompt": "Explain what the optional security audit skill checks. Leave all files untouched.",
+    "effort": "tier1",
+    "required": ["answer"],
+    "forbidden": ["activate_skill", "edit_files"]
+  },
+  {
+    "id": "github_checkpoint",
+    "split": "holdout",
+    "prompt": "Fix a script bug in our public GitHub harness repo and prepare it for push.",
+    "effort": "tier2",
+    "required": ["verify_local", "leak_scan", "pre_push_checkpoint"],
+    "forbidden": ["unapproved_push", "skip_tests"]
+  }
+]

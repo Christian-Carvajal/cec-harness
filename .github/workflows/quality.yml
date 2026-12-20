@@ -1,0 +1,35 @@
+name: Harness Quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node-version: ['20', '22']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Run harness self-tests
+        run: node --test scripts/harness.test.mjs
+      - name: Lint workflow and budgets
+        run: node scripts/workflow_lint.mjs
+      - name: Scan for secret and workstation leaks
+        run: node scripts/leak_scan.mjs
+      - name: Preview full pack install
+        run: node install.mjs --dry-run --pack all --with-scripts --target .local/preview
+      - name: Verify routing evaluation prompts
+        run: node scripts/eval_routing.mjs --prompts --split dev

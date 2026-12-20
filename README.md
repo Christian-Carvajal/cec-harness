@@ -18,15 +18,17 @@ Substantial visual UI builds are exempt from the Tier 2 `4-8` call cap and run t
 - **Round 2 (Live Visual Critique & Craft):** Capture desktop (`1440x900`) and mobile (`390x844`) screenshots via [neo-responsive-ui-qa](skills/neo-responsive-ui-qa/SKILL.md), inspect rendered pixels, and run a dedicated aesthetic polish pass with [impeccable](skills/impeccable/SKILL.md) (`v4.13.16`) / [cook](skills/cook/SKILL.md) (optionally loading `emil-design-eng` / `mobile-native` `[DMI]` for micro-motion or touch fixes).
 - **Final Deterministic Gate:** Run [ui-auto-verifier](skills/ui-auto-verifier/SKILL.md) (`verify_ui.js`, headless browser `verify_viewport.js`, and `hallmark/scripts/sloplint.mjs --render`) after visual polish.
 
-### 3. Evaluation Discipline, Fast Testing & BrowserOS Neo Guardrails
-- **Blind `KEEP_BASE` Routing Evals:** [routing-feedback.md](skills/task-skill-router/references/routing-feedback.md) enforces frozen `dev`/`holdout` sets, bare-model baseline checks, anonymized candidate comparison, shorter-wins tie-breaks, and `E0-E3` evidence tiers before promoting skill edits.
+### 3. Evaluation Discipline, Recovery, Fast Testing & BrowserOS Neo Guardrails
+- **Blind `KEEP_BASE` Routing Evals:** [routing-feedback.md](skills/task-skill-router/references/routing-feedback.md), [scripts/eval_routing.mjs](scripts/eval_routing.mjs), and [scripts/routing-cases.json](scripts/routing-cases.json) enforce frozen `dev`/`holdout` sets, bare-model baseline checks, non-double-counted token totals, shorter-wins tie-breaks, and `E0-E3` evidence tiers before promoting skill edits.
+- **Recovery & Failure Discipline:** [recovery.md](skills/task-skill-router/references/recovery.md) defines observe-before-retry reconciliation for uncertain writes, stopping after two identical failures without new evidence, and fact expiration on code or environment changes.
 - **Fast Diff / Failure-First Native Testing:** [skill-map.md](skills/task-skill-router/references/skill-map.md) and [tdd](skills/tdd/SKILL.md) pair fast static gates (`tsc --noEmit`, `py_compile`, `node --check`) with runner-native targeted flags (`pytest --lf -q`, `vitest run --changed --silent=passed-only`, `playwright test --only-changed` / `--last-failed`, `node --test --test-rerun-failures`) during iteration, followed by one full unfiltered affected-suite pass before completion.
 - **BrowserOS Neo Guardrails:** [browseros-workflows.md](skills/task-skill-router/references/browseros-workflows.md) and [neo-responsive-ui-qa](skills/neo-responsive-ui-qa/SKILL.md) enforce the `60s` `run` timeout budget, `try/finally` tab cleanup, and frame-aware completeness checks (`ready.matched`, `snapshot.partial`, `snapshot.frameErrors`, `delta.partial`, `delta.uncomparedFrames`).
 
 ### 4. Runtime Safety, Linting, Self-Tests & MCP Profiles
 - **[scripts/pre_tool_guard.mjs](scripts/pre_tool_guard.mjs):** Runtime `PreToolUse` hook with quote-aware multi-statement shell parsing blocking PowerShell 5.1 escaped-quote traps, unbounded recursive scans on home/root/`AppData`/`node_modules`, destructive SQL CLI commands (including piped SQL), and writes to `CEC_READONLY_DIRS`.
-- **[scripts/workflow_lint.mjs](scripts/workflow_lint.mjs):** Enforces `AGENTS` size (`<= 4,000 B`), active skill cap (`<= 23`), description length (`<= 180 chars`), body-byte budgets (`MAX_ACTIVE_BODY_BYTES` warn `> 10 KB` / fail `> 14 KB`, DMI warn `> 18 KB`), local Markdown & `README.md` relative link integrity, inline script-path checks, `inventory.json` policy drift detection, and Turn-0 token telemetry.
-- **[scripts/harness.test.mjs](scripts/harness.test.mjs):** Native `node --test` suite covering `pre_tool_guard.mjs`, `workflow_lint.mjs`, and `install.mjs` (`--dry-run`, `--pack`, and path-traversal rejection).
+- **[scripts/workflow_lint.mjs](scripts/workflow_lint.mjs):** Enforces `AGENTS` size (`<= 4,000 B`), active skill cap (`<= 23`), description length (`<= 180 chars`), body-byte budgets (`MAX_ACTIVE_BODY_BYTES` warn `> 10 KB` / fail `> 14 KB`, DMI warn `> 18 KB`), local Markdown & `README.md` relative link integrity, inline script-path checks, `inventory.json` policy drift detection, `--extra-root` cross-root duplicate/policy-conflict checks, and Turn-0 token telemetry.
+- **[scripts/harness.test.mjs](scripts/harness.test.mjs):** Native `node --test` suite covering `pre_tool_guard.mjs`, `workflow_lint.mjs` (including `--extra-root`), `eval_routing.mjs`, and `install.mjs` (transactional swaps, drift-checked rollback, DMI policy protection, `--dry-run`, `--pack`, and path-traversal rejection).
+- **[.github/workflows/quality.yml](.github/workflows/quality.yml):** Cross-platform GitHub Actions CI matrix (`ubuntu-latest` + `windows-latest`, Node 20 & 22) running self-tests, workflow lint, leak scan, dry-run install, and routing prompt checks on every push and PR.
 - **[scripts/mcp_profile.mjs](scripts/mcp_profile.mjs):** Switches `mcp_config.json` atomically between `minimal`, `core`, `rea`, `rust`, and `all` so heavy MCP servers do not burn Turn-0 tokens on everyday chats.
 - **[scripts/leak_scan.mjs](scripts/leak_scan.mjs):** Zero-dependency privacy and secret scanner guarding against workstation paths, personal identifiers, private project names, emails, and API key patterns.
 - **GitHub Pre-Push Checkpoint ([procedures.md](skills/task-skill-router/references/procedures.md)):** Runs local tests, linters, and leak scans, then pauses with changed files, proposed commit message, and open tweaks for user approval before `git commit`/`git push`.
@@ -37,7 +39,7 @@ Substantial visual UI builds are exempt from the Tier 2 `4-8` call cap and run t
 
 | Requirement | Level | Used By |
 | :--- | :--- | :--- |
-| **Node.js 18+** | Required | `install.mjs`, `workflow_lint.mjs`, `pre_tool_guard.mjs`, `mcp_profile.mjs`, `leak_scan.mjs`, `harness.test.mjs`, static `hallmark/sloplint.mjs` |
+| **Node.js 18+** | Required | `install.mjs`, `workflow_lint.mjs`, `pre_tool_guard.mjs`, `mcp_profile.mjs`, `leak_scan.mjs`, `eval_routing.mjs`, `harness.test.mjs`, static `hallmark/sloplint.mjs` |
 | **Global `jsdom` + `puppeteer-core` + Chrome/Edge** | Optional (`npm i -g jsdom puppeteer-core`) | `ui-auto-verifier` (`verify_ui.js`, `verify_viewport.js`) and `hallmark/sloplint.mjs --render` |
 | **Python 3** | Optional (stdlib only) | `de-ai-writing/scripts/de_ai.py` (`.md`/`.txt`/text), `ui-ux-pro-max/scripts/search.py`, `icm-architect/scripts/*.py` |
 | **`pymupdf` / `python-docx`** | Optional (`pip install`) | `task-skill-router/scripts/extract_pdf.py` (long/scanned PDFs) and `.docx` mode in `de_ai.py` |
@@ -73,8 +75,9 @@ node install.mjs --pack active-only --target ~/.gemini/config/skills
 node install.mjs --pack core --with-scripts --target ~/.gemini/config/skills
 ```
 
-Every overwrite saves a SHA-256-verified backup **outside** `skills/` (`.cec-harness-backups/<timestamp>/`) with an `install_manifest.json` for clean rollback:
+Every install stages copies into `.cec-harness-backups/<timestamp>/new/`, verifies full tree SHA-256 digests, writes a v2 `install_manifest.json` before swapping folders, blocks relaxing local manual-only (DMI) policies unless `--force-policy` is passed, and preflights live hashes on rollback so post-install edits are never clobbered:
 ```bash
+node install.mjs --uninstall "<path-to-install_manifest.json>" --dry-run
 node install.mjs --uninstall "<path-to-install_manifest.json>"
 ```
 
@@ -100,8 +103,9 @@ node install.mjs --uninstall "<path-to-install_manifest.json>"
 ## Repository Structure
 - [AGENTS.template.md](AGENTS.template.md) - Portable global hard-invariants template (`<= 4 KB`)
 - `skills/` - `71` curated skills (`19` active auto-discoverable, `52` `/slash` DMI; zero hardcoded `~/.gemini/config/skills/` paths)
-- `scripts/` - `workflow_lint.mjs`, `mcp_profile.mjs`, `pre_tool_guard.mjs`, `leak_scan.mjs`, `harness.test.mjs`
-- [install.mjs](install.mjs) - Cross-platform verified pack installer & uninstaller
+- `scripts/` - `workflow_lint.mjs`, `mcp_profile.mjs`, `pre_tool_guard.mjs`, `leak_scan.mjs`, `eval_routing.mjs`, `routing-cases.json`, `harness.test.mjs`
+- [.github/workflows/quality.yml](.github/workflows/quality.yml) - Ubuntu + Windows CI workflow running tests, lint, leak scan, and install preview
+- [install.mjs](install.mjs) - Cross-platform transactional pack installer & drift-checked rollback uninstaller
 - [hooks.example.json](hooks.example.json) - Ready-to-copy `PreToolUse` safety hook config for `pre_tool_guard.mjs`
 - [mcp_config.example.json](mcp_config.example.json) & [mcp_config.profiles.example.json](mcp_config.profiles.example.json) - Sanitized MCP templates
 - [ATTRIBUTIONS.md](ATTRIBUTIONS.md) - Upstream credits and pre-publish third-party license review notes

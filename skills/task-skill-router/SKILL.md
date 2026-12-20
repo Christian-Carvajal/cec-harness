@@ -23,6 +23,7 @@ Match user requests cleanly against the active skill catalog (`<skills-root>`). 
 - **BrowserOS Neo reconnect & tab etiquette:** [references/browser-readiness.md](references/browser-readiness.md)
 - **Public website launch & SEO/discoverability:** [references/public-discoverability.md](references/public-discoverability.md)
 - **Routing / skill maintenance (`KEEP_BASE` evaluation):** [references/routing-feedback.md](references/routing-feedback.md)
+- **Recovery, uncertain writes & failure discipline:** [references/recovery.md](references/recovery.md)
 - **Design, motion & browser package source guide:** [references/november-2026-sources.md](references/november-2026-sources.md)
 
 ## 3. Fast Execution & PDF Reading

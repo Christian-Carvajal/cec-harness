@@ -9,11 +9,13 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 
 function parseArgs(argv) {
-  const opts = { sync: false, root: '' };
+  const opts = { sync: false, root: '', extraRoots: [] };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--sync') opts.sync = true;
     else if (argv[i] === '--root' && argv[i + 1]) {
       opts.root = path.resolve(argv[++i]);
+    } else if (argv[i] === '--extra-root' && argv[i + 1]) {
+      opts.extraRoots.push(path.resolve(argv[++i]));
     }
   }
   return opts;
@@ -293,6 +295,94 @@ if (opts.sync) {
   }
 }
 
+function resolveSkillsDir(candidateRoot) {
+  const nested = path.join(candidateRoot, 'skills');
+  if (fs.existsSync(nested) && fs.statSync(nested).isDirectory()) return nested;
+  return candidateRoot;
+}
+
+function scanSkillsInDir(dirPath) {
+  if (!fs.existsSync(dirPath)) return [];
+  const entries = fs.readdirSync(dirPath, { withFileTypes: true })
+    .filter((d) => (d.isDirectory() || d.isSymbolicLink()) && !d.name.startsWith('.'))
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  const out = [];
+  for (const entry of entries) {
+    const folder = path.join(dirPath, entry.name);
+    const sm = path.join(folder, 'SKILL.md');
+    if (!fs.existsSync(sm)) continue;
+    let realFolder = folder;
+    try {
+      realFolder = fs.realpathSync(folder);
+    } catch {
+      // keep logical path
+    }
+    const raw = fs.readFileSync(sm, 'utf8');
+    const fm = extractFrontmatter(raw);
+    out.push({
+      dir: entry.name,
+      name: fm.name || entry.name,
+      dmi: fm.disableModelInvocation,
+      root: dirPath,
+      realPath: realFolder,
+    });
+  }
+  return out;
+}
+
+function checkExtraRoots(primarySkills, extraRoots, errors, warnings) {
+  const duplicates = [];
+  if (!extraRoots || extraRoots.length === 0) return duplicates;
+
+  const byName = new Map();
+  const seenRealPaths = new Set();
+
+  for (const s of primarySkills) {
+    const folder = path.join(SKILLS_DIR, s.dir);
+    let realFolder = folder;
+    try {
+      realFolder = fs.realpathSync(folder);
+    } catch {
+      // keep logical path
+    }
+    seenRealPaths.add(realFolder.toLowerCase());
+    const key = s.name.toLowerCase();
+    byName.set(key, [{ name: s.name, dmi: s.dmi, root: SKILLS_DIR, realPath: realFolder }]);
+  }
+
+  for (const rawRoot of extraRoots) {
+    if (!fs.existsSync(rawRoot)) {
+      errors.push(`Missing --extra-root directory: ${rawRoot}`);
+      continue;
+    }
+    const extraSkillsDir = resolveSkillsDir(rawRoot);
+    for (const s of scanSkillsInDir(extraSkillsDir)) {
+      const realKey = s.realPath.toLowerCase();
+      if (seenRealPaths.has(realKey)) continue; // same folder via symlink/junction
+      seenRealPaths.add(realKey);
+      const key = s.name.toLowerCase();
+      if (!byName.has(key)) byName.set(key, []);
+      byName.get(key).push(s);
+    }
+  }
+
+  for (const [, group] of byName.entries()) {
+    if (group.length < 2) continue;
+    const policies = new Set(group.map((g) => (g.dmi ? 'explicit_only_dmi' : 'automatic_when_relevant')));
+    const conflict = policies.size > 1;
+    const roots = group.map((g) => g.root);
+    duplicates.push({ name: group[0].name, roots, policy_conflict: conflict });
+    if (conflict) {
+      errors.push(`Cross-root policy conflict for skill "${group[0].name}" across: ${roots.join(', ')}`);
+    } else {
+      warnings.push(`Cross-root duplicate skill "${group[0].name}" across: ${roots.join(', ')}`);
+    }
+  }
+  return duplicates;
+}
+
+const crossRootDuplicates = checkExtraRoots(skills, opts.extraRoots, errors, warnings);
+
 // 4. Scan AGENTS & SKILL.md for deprecated / stale tokens
 const bannedPatterns = [
   { label: 'navigate.py', re: /\bnavigate\.py\b/ },
@@ -339,6 +429,7 @@ console.log(JSON.stringify({
   active_mcp_servers: activeMcpServers,
   est_turn0_chars: estTurn0Chars,
   est_turn0_tokens: Math.round(estTurn0Chars / 4),
+  ...(opts.extraRoots.length > 0 ? { cross_root_duplicates: crossRootDuplicates } : {}),
   errors,
   warnings,
   status: errors.length === 0 ? 'PASS' : 'FAIL',

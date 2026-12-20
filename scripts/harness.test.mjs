@@ -13,6 +13,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const GUARD_SCRIPT = path.join(__dirname, 'pre_tool_guard.mjs');
 const LINT_SCRIPT = path.join(__dirname, 'workflow_lint.mjs');
 const INSTALL_SCRIPT = path.join(REPO_ROOT, 'install.mjs');
+const EVAL_SCRIPT = path.join(__dirname, 'eval_routing.mjs');
 
 function runGuard(payload, extraEnv = {}) {
   const res = spawnSync(process.execPath, [GUARD_SCRIPT], {
@@ -46,8 +47,8 @@ function makeTempRepo({ activeBodySize = 200, dmiBodySize = 200, readme = '# Tes
   return dir;
 }
 
-function runLint(rootDir) {
-  const res = spawnSync(process.execPath, [LINT_SCRIPT, '--root', rootDir], {
+function runLint(rootDir, extraArgs = []) {
+  const res = spawnSync(process.execPath, [LINT_SCRIPT, '--root', rootDir, ...extraArgs], {
     encoding: 'utf8',
   });
   return {
@@ -250,6 +251,198 @@ test('install.mjs --uninstall rejects path-traversal skill names in manifest', (
     assert.notEqual(res.status, 0, 'Expected non-zero exit on traversal manifest');
     assert.match(res.stderr, /Unsafe skill name|Path escapes/i);
     assert.equal(fs.existsSync(victimFile), true, 'Victim file outside target must remain intact');
+  } finally {
+    fs.rmSync(tmpBase, { recursive: true, force: true });
+  }
+});
+
+test('install.mjs transactional install, idempotent re-run, drift guard, and verified rollback', () => {
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'cec-install-tx-'));
+  const targetDir = path.join(tmpBase, 'skills');
+  try {
+    // 1. Fresh install of browseros-neo pack
+    const first = spawnSync(process.execPath, [INSTALL_SCRIPT, '--pack', 'browseros-neo', '--target', targetDir], {
+      encoding: 'utf8',
+    });
+    assert.equal(first.status, 0, first.stderr);
+    const mMatch = first.stdout.match(/Recovery manifest:\s*(.+)/);
+    assert.ok(mMatch, 'Expected Recovery manifest path in stdout');
+    const manifestPath = mMatch[1].trim();
+    assert.equal(fs.existsSync(manifestPath), true);
+    assert.equal(fs.existsSync(path.join(path.dirname(manifestPath), 'complete')), true);
+    const installedSkill = path.join(targetDir, 'task-skill-router', 'SKILL.md');
+    assert.equal(fs.existsSync(installedSkill), true);
+
+    // 2. Idempotent second run changes 0 skills
+    const second = spawnSync(process.execPath, [INSTALL_SCRIPT, '--pack', 'browseros-neo', '--target', targetDir], {
+      encoding: 'utf8',
+    });
+    assert.equal(second.status, 0, second.stderr);
+    assert.match(second.stdout, /already up to date/i);
+
+    // 3. Post-install local edit blocks rollback (drift guard)
+    const originalContent = fs.readFileSync(installedSkill, 'utf8');
+    fs.writeFileSync(installedSkill, originalContent + '\n<!-- local edit -->\n', 'utf8');
+    const blockedRollback = spawnSync(process.execPath, [INSTALL_SCRIPT, '--uninstall', manifestPath], {
+      encoding: 'utf8',
+    });
+    assert.notEqual(blockedRollback.status, 0, 'Rollback should refuse when live skill drifted');
+    assert.match(blockedRollback.stderr, /Content drift/i);
+
+    // 4. Restore file content, preview dry-run rollback, then execute rollback cleanly
+    fs.writeFileSync(installedSkill, originalContent, 'utf8');
+    const previewRb = spawnSync(process.execPath, [INSTALL_SCRIPT, '--uninstall', manifestPath, '--dry-run'], {
+      encoding: 'utf8',
+    });
+    assert.equal(previewRb.status, 0, previewRb.stderr);
+    assert.match(previewRb.stdout, /\[DRY-RUN COMPLETE\]/);
+    assert.equal(fs.existsSync(installedSkill), true);
+
+    const appliedRb = spawnSync(process.execPath, [INSTALL_SCRIPT, '--uninstall', manifestPath], {
+      encoding: 'utf8',
+    });
+    assert.equal(appliedRb.status, 0, appliedRb.stderr);
+    assert.match(appliedRb.stdout, /\[UNINSTALL COMPLETE\]/);
+    assert.equal(fs.existsSync(installedSkill), false, 'Newly created skill should be retired on rollback');
+  } finally {
+    fs.rmSync(tmpBase, { recursive: true, force: true });
+  }
+});
+
+test('install.mjs blocks relaxing local manual-only (DMI) skill unless --force-policy is set', () => {
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'cec-install-dmi-'));
+  const targetDir = path.join(tmpBase, 'skills');
+  const localRouter = path.join(targetDir, 'task-skill-router');
+  fs.mkdirSync(localRouter, { recursive: true });
+  fs.writeFileSync(
+    path.join(localRouter, 'SKILL.md'),
+    '---\nname: task-skill-router\ndescription: Locally locked manual skill.\ndisable-model-invocation: true\n---\n\n# Locked\n',
+    'utf8'
+  );
+  try {
+    const blocked = spawnSync(process.execPath, [INSTALL_SCRIPT, '--pack', 'browseros-neo', '--target', targetDir], {
+      encoding: 'utf8',
+    });
+    assert.notEqual(blocked.status, 0, 'Should block relaxing DMI to auto-eligible');
+    assert.match(blocked.stderr, /Refusing to relax DMI policy/i);
+
+    const forced = spawnSync(
+      process.execPath,
+      [INSTALL_SCRIPT, '--pack', 'browseros-neo', '--target', targetDir, '--force-policy'],
+      { encoding: 'utf8' }
+    );
+    assert.equal(forced.status, 0, forced.stderr);
+  } finally {
+    fs.rmSync(tmpBase, { recursive: true, force: true });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 4. workflow_lint.mjs --extra-root cross-root duplicate & policy conflict checks
+// ---------------------------------------------------------------------------
+
+test('workflow_lint --extra-root warns on same-policy duplicate and fails on policy conflict', () => {
+  const primary = makeTempRepo();
+  const extraSame = fs.mkdtempSync(path.join(os.tmpdir(), 'cec-extra-same-'));
+  const extraConflict = fs.mkdtempSync(path.join(os.tmpdir(), 'cec-extra-conflict-'));
+
+  const sameSkill = path.join(extraSame, 'demo-active');
+  fs.mkdirSync(sameSkill, { recursive: true });
+  fs.writeFileSync(
+    path.join(sameSkill, 'SKILL.md'),
+    '---\nname: demo-active\ndescription: Duplicate active skill.\n---\n# Dup\n',
+    'utf8'
+  );
+
+  const conflictSkill = path.join(extraConflict, 'demo-active');
+  fs.mkdirSync(conflictSkill, { recursive: true });
+  fs.writeFileSync(
+    path.join(conflictSkill, 'SKILL.md'),
+    '---\nname: demo-active\ndescription: Conflicting DMI skill.\ndisable-model-invocation: true\n---\n# Conflict\n',
+    'utf8'
+  );
+
+  try {
+    const warnRes = runLint(primary, ['--extra-root', extraSame]);
+    assert.equal(warnRes.status, 0);
+    assert.ok(warnRes.json.warnings.some((w) => /Cross-root duplicate skill "demo-active"/.test(w)));
+    assert.equal(warnRes.json.cross_root_duplicates.length, 1);
+    assert.equal(warnRes.json.cross_root_duplicates[0].policy_conflict, false);
+
+    const errRes = runLint(primary, ['--extra-root', extraConflict]);
+    assert.equal(errRes.status, 1);
+    assert.ok(errRes.json.errors.some((e) => /Cross-root policy conflict for skill "demo-active"/.test(e)));
+    assert.equal(errRes.json.cross_root_duplicates[0].policy_conflict, true);
+  } finally {
+    fs.rmSync(primary, { recursive: true, force: true });
+    fs.rmSync(extraSame, { recursive: true, force: true });
+    fs.rmSync(extraConflict, { recursive: true, force: true });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 5. eval_routing.mjs deterministic KEEP_BASE scorer tests
+// ---------------------------------------------------------------------------
+
+test('eval_routing.mjs outputs frozen prompts and enforces strict KEEP_BASE comparison', () => {
+  const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), 'cec-eval-test-'));
+  try {
+    const promptsRes = spawnSync(process.execPath, [EVAL_SCRIPT, '--prompts', '--split', 'dev'], {
+      encoding: 'utf8',
+    });
+    assert.equal(promptsRes.status, 0, promptsRes.stderr);
+    const prompts = JSON.parse(promptsRes.stdout);
+    assert.ok(Array.isArray(prompts) && prompts.length >= 5);
+
+    const casesPath = path.join(__dirname, 'routing-cases.json');
+    const devCases = JSON.parse(fs.readFileSync(casesPath, 'utf8')).filter((c) => c.split === 'dev');
+
+    const makeRows = (tokenFactor, secFactor, override = {}) =>
+      devCases.map((c) => ({
+        id: c.id,
+        effort: c.effort,
+        actions: [...c.required],
+        usage: [{ input: Math.round(100 * tokenFactor), output: Math.round(20 * tokenFactor) }],
+        seconds: Number((5 * secFactor).toFixed(2)),
+        tools: 2,
+        interruptions: 0,
+        checks_passed: true,
+        ...(override[c.id] || {}),
+      }));
+
+    const baseFile = path.join(tmpBase, 'base.json');
+    const betterFile = path.join(tmpBase, 'better.json');
+    const slowerFile = path.join(tmpBase, 'slower.json');
+    const badDoubleCount = path.join(tmpBase, 'double.json');
+
+    fs.writeFileSync(baseFile, JSON.stringify(makeRows(1.0, 1.0)), 'utf8');
+    fs.writeFileSync(betterFile, JSON.stringify(makeRows(0.8, 0.9)), 'utf8');
+    fs.writeFileSync(slowerFile, JSON.stringify(makeRows(0.8, 1.0, { copy: { seconds: 6.0 } })), 'utf8');
+    fs.writeFileSync(badDoubleCount, JSON.stringify(makeRows(1.0, 1.0, { copy: { tokens: 120 } })), 'utf8');
+
+    const win = spawnSync(
+      process.execPath,
+      [EVAL_SCRIPT, '--split', 'dev', '--base', baseFile, '--candidate', betterFile],
+      { encoding: 'utf8' }
+    );
+    assert.equal(win.status, 0, win.stderr);
+    assert.equal(JSON.parse(win.stdout).decision, 'REVIEW');
+
+    const regressed = spawnSync(
+      process.execPath,
+      [EVAL_SCRIPT, '--split', 'dev', '--base', baseFile, '--candidate', slowerFile],
+      { encoding: 'utf8' }
+    );
+    assert.equal(regressed.status, 0, regressed.stderr);
+    assert.equal(JSON.parse(regressed.stdout).decision, 'KEEP_BASE');
+
+    const rejected = spawnSync(
+      process.execPath,
+      [EVAL_SCRIPT, '--split', 'dev', '--base', baseFile, '--candidate', badDoubleCount],
+      { encoding: 'utf8' }
+    );
+    assert.notEqual(rejected.status, 0, 'Must reject row supplying both tokens and usage');
+    assert.match(rejected.stderr, /never both/i);
   } finally {
     fs.rmSync(tmpBase, { recursive: true, force: true });
   }
